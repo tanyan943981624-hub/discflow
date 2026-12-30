@@ -281,6 +281,32 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
 .mini.cd:before{content:"";position:absolute;inset:2px;background:linear-gradient(125deg,#fdfbf625,#e7e0cf14 50%,#f9f4e6aa),var(--photo) 50%/cover;border-radius:50%}
 .mini.cd:after{position:relative;background:radial-gradient(#f8f8f7 0 23%,#989da0 25%,#e3e3e3 30%,#bbbcc0 39%,#f7f7f7 42%,#acacac 44%,transparent 47%)}
 .mini.vinyl:after{width:56%;height:56%;background:radial-gradient(#ddd 0 6%,#333 7%,transparent 9%),var(--photo) center/cover}
+
+#artEditor .field{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+#design{width:100%;min-width:0;height:39px}
+#applyAll{font-size:13px;padding:0 12px;height:39px}
+.videoRow,.clipTools,#clipMode{display:flex;align-items:center}
+.videoRow{justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+.clipTools{gap:12px}
+#addClip,#removeClip,#spinToggle{padding:4px 0;font-size:12px}
+#addClip{color:var(--ink);font-weight:500}
+#addClip:hover,#removeClip:hover,#spinToggle:hover{text-decoration:underline;text-underline-offset:3px}
+#clipMode{border-radius:8px;background:#f1f1ef;padding:2px}
+#clipMode button{font-size:12px;font-weight:500;color:#777;border-radius:6px;padding:4px 13px}
+#clipMode [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
+.cover.hasClip .selectArt::after{content:"";position:absolute;right:6px;bottom:6px;width:18px;height:17px;border-radius:5px;background:#111b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 3l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/13px no-repeat}
+#spinToggle{margin:0 auto 0 10px;border-radius:6px;padding:3px 8px;background:#f3f3f2;color:#444;font-size:11px}
+@media(max-width:410px){
+  #artEditor .field{gap:6px;font-size:13px}
+  #applyAll{padding:0 8px;font-size:12px}
+  #design{font-size:12px;padding-inline:4px}
+  .clipTools{gap:8px}
+  #clipMode button{padding:5px 10px}
+}
+#videoChoice form{display:grid;gap:10px}
+#videoChoice form button{display:block;text-align:left;white-space:normal;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+#videoChoice form button:hover{border-color:#777;background:#fafaf9}
+#videoChoice form span{display:block;font-size:13px;color:#646462;margin-top:6px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -328,7 +354,17 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
         </div>
       </div>
       <div id="covers"></div>
-      <div class="caption" id="libraryHint">拖动排序 · 支持照片或短视频</div>
+      <div class="videoRow">
+        <div class="clipTools">
+          <input type="file" id="clipFile" accept="video/*,.mp4,.mov,.webm,.m4v" hidden>
+          <button class="quiet" id="addClip" title="给当前封套添加视频，保留盘面照片"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg><span>封套视频</span></button>
+          <div id="clipMode" role="group" aria-label="封套视频" hidden>
+            <button id="loopClip">循环</button><button id="freezeClip" title="定格在当前帧">定格</button>
+          </div>
+          <button class="quiet" id="removeClip" hidden>移除视频</button>
+        </div>
+        <div class="caption" id="libraryHint"></div>
+      </div>
     </section>
   </div>
   <aside class="box">
@@ -372,7 +408,7 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
       </div>
       <div class="group slider"><div class="row"><label for="interval">切换间隔</label><output for="interval"></output></div>
         <input type="range" id="interval" min="1" max="6" step=".5" value="3"></div>
-      <div class="group slider"><div class="row"><label for="spin">自转速度</label><output for="spin"></output></div>
+      <div class="group slider"><div class="row"><label for="spin">自转速度</label><button class="quiet" id="spinToggle" hidden>暂停自转</button><output for="spin"></output></div>
         <input type="range" id="spin" min="0" max="15" value="4"></div>
     </section>
   </aside>
@@ -387,13 +423,23 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
     <input type="range" min="1" max="3" step=".01" value="1" id="zoom"></div>
   <div class="field"><label for="design">盘面设计</label>
     <select id="design"><option value="0">潮纹</option><option value="1">刻度</option><option value="2">弧形字</option><option value="3">双色</option><option value="4">微字</option><option value="5">纯照片</option></select>
+    <button class="outline" id="applyAll" title="仅同步版式，保留各自的标题和裁切">全部应用</button>
   </div>
   <div class="actions"><button id="recenter" class="quiet">恢复居中</button><button data-close class="outline">取消</button><button class="primary" id="applyArt">应用</button></div>
+</dialog>
+<dialog id="videoChoice" aria-labelledby="videoPrompt">
+  <div class="row"><h2 id="videoPrompt">如何使用视频？</h2><button data-close class="icon" aria-label="取消导入"><i data-icon="x"></i></button></div>
+  <form method="dialog">
+    <button value="motion"><b>动态封套</b><span>每段视频生成一张唱片。封套循环播放，盘面用首帧照片。</span></button>
+    <button value="frames"><b>拆成静帧</b><span>每段视频提取最多 12 帧，每帧生成一张唱片。</span></button>
+  </form>
 </dialog>
 <dialog id="guide">
   <div class="row"><h2>使用指南</h2><button data-close class="icon" aria-label="关闭"><i data-icon="x"></i></button></div>
   <ol>
-    <li><b>导入封面</b>选择照片或短视频，也可以直接拖入页面。首次导入会替换示例，之后可以继续添加。视频会均匀抽取最多 12 帧，每帧生成一张唱片。</li>
+    <li><b>导入素材</b>首次导入会替换示例。导入视频时，选「动态封套」可用首帧做静态盘面，也可选「拆成静帧」生成多张唱片。</li>
+    <li><b>封套视频</b>选中一张唱片，在缩略图下点「封套视频」。封套可静音循环，点「定格」保留当前帧。盘面沿用原照片，黑胶自转可单独暂停。视频仅在有封套的动效中显示。</li>
+    <li><b>全部应用</b>在「调整盘面」里将所选版式同步给全部唱片，每张的标题、裁切和封套视频独立保留。</li>
     <li><b>抽碟</b>一张照片生成方形封套与圆形唱片。拖动时，唱片滑回封套，翻面再抽出下一张。想让唱片单独出现，可选轮转或飞入。</li>
     <li><b>收藏夹</b>选择扇形或直列。向下拖动收起，向上抽出。左右滑动浏览，点击侧边的封套直接选取。点中央封套也可以收放，录制手势会同步保存动作。</li>
     <li><b>编排唱片</b>拖动缩略图调整顺序。左右拖动画面或按方向键切换，按空格自动播放。自转速度设为 0 可保持照片正向。</li>
@@ -411,7 +457,7 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
 <dialog id="output">
   <div class="row"><h2 id="outTitle">导出视频</h2><button data-close class="icon" aria-label="关闭"><i data-icon="x"></i></button></div>
   <div id="options">
-    <div class="field"><label for="source">播放方式</label><select id="source"><option value="all">自动轮播 · 全部唱片</option><option value="take">录制的手势</option></select></div>
+    <div class="field"><label for="source">播放方式</label><select id="source"><option value="all">自动轮播 · 全部唱片</option><option value="take">录制的手势</option><option value="clip" hidden>封套视频 · 完整时长</option></select></div>
     <div class="field"><label for="resolution">横屏分辨率</label><select id="resolution"><option value="1080">1920 × 1080 · 全高清</option><option value="720">1280 × 720 · 高清</option></select></div>
     <div class="field"><label for="fps">帧率</label><select id="fps"><option value="30">30 fps</option><option value="60">60 fps</option><option value="24">24 fps</option></select></div>
     <p id="summary" class="note"></p>
@@ -2475,7 +2521,9 @@ const shelfCache=new WeakMap();
 function shelfArt(item,index,o){
   const key=JSON.stringify([o.collection,o.printing,item.title,index]);
   const cached=shelfCache.get(item);
-  if(cached?.img===item.img&&cached.key===key)return cached;
+  if(cached?.img===item.img&&cached.key===key&&cached.clip===item.clip){
+    compositeSleeve(cached,item.clip);return cached;
+  }
   const face=newCanvas(896),ctx=face.getContext('2d');
   const num=pad(index+1),title=item.title.trim(),series=o.collection.trim();
   // Derive the spine cloth colour from the photo, including user imports.
@@ -2490,7 +2538,8 @@ function shelfArt(item,index,o){
   const paper='#f6f3eb';
   ctx.fillStyle=paper;ctx.fillRect(0,0,896,896);
   if(o.printing){
-    ctx.drawImage(item.img,0,item.img.height*.075,item.img.width,item.img.height*.85,0,0,896,761);
+    if(item.clip)ctx.clearRect(0,0,896,761);
+    else ctx.drawImage(item.img,0,item.img.height*.075,item.img.width,item.img.height*.85,0,0,896,761);
     ctx.fillStyle='#171718';
     ctx.textBaseline='middle';
     ctx.font='500 58px "Helvetica Neue","PingFang SC",Arial,sans-serif';
@@ -2500,7 +2549,8 @@ function shelfArt(item,index,o){
     ctx.fillText(series.toUpperCase(),846,806,263);
     ctx.font='19px monospace';ctx.fillText('Nº  '+num,846,847,262);
     ctx.fillStyle=ink;ctx.fillRect(0,0,12,896);
-  }else ctx.drawImage(item.img,0,0,896,896);
+  }else if(item.clip)ctx.clearRect(0,0,896,896);
+  else ctx.drawImage(item.img,0,0,896,896);
   const film=ctx.createLinearGradient(0,0,42,0);
   [[0,'#03071177'],[.16,'#ffffff44'],[.33,'#25252511'],[.54,'#1c1c2238'],[.61,'#ffffff40'],[1,'#ffffff00']].forEach(([t,col])=>film.addColorStop(t,col));
   ctx.fillStyle=film;ctx.fillRect(0,0,42,896);
@@ -2515,7 +2565,8 @@ function shelfArt(item,index,o){
     sc.font='17px "Helvetica Neue","PingFang SC",Arial,sans-serif';sc.textAlign='right';
     sc.fillText(series.toUpperCase(),462,0,316);
   }
-  const result={key,img:item.img,face,spine};
+  const result={key,img:item.img,spine,...sleeveLayers(face,item.clip,o.printing?761:896)};
+  compositeSleeve(result,item.clip);
   shelfCache.set(item,result);return result;
 }
 const rackVertex=`
@@ -2606,6 +2657,63 @@ function shelfFlat(flat,cards,arts,prints,o){
     });
   }
   ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+}
+
+// Pressed groove bands follow the label radius. The light stays in the room,
+// while a slight eccentricity and the lacquer grain turn with the record.
+const vinylFragment=`
+    float spindle=a-rot.z;
+    float light=a+rot.x*.63+rot.y*.22;
+    float radial=r+.00095*cos(spindle+.34)+.00038*cos(3.*spindle+1.5);
+    float b=light+.88+.045*(r-.7)+.018*cos(spindle*2.);
+    float streak=beam(b,24.)*.143+beam(b+.099,112.)*.10+beam(b-.18,59.)*.049;
+    float lobe=(streak+beam(b+.022,430.)*.071+beam(b-.32,10.)*.042)*(.80+.24*cos(b));
+    float fillLight=beam(b-1.64,17.)*.061+beam(b-1.53,102.)*.039;
+    float gate=1.-smoothstep(.0024,.0056,px);
+    float groove=.025*sin(radial*767.+.46*sin(radial*189.)+.32*cos(spindle))*gate;
+    groove+=.012*sin(radial*438.)*(1.-smoothstep(.004,.008,px));
+    groove+=.006*cos(radial*95.)+.008*sin(radial*210.);
+    float inner=min(.916,label+.045);
+    float t=(radial-inner)/(.958-inner);
+    float gap=clamp(ring(t,.18,.014)+ring(t,.45,.012)+ring(t,.665,.013)+ring(t,.862,.013),0.,1.);
+    float tracks=band(radial,inner,.958,px)*(1.-gap);
+    float baseBlack=.031+.013*r+.006*sin(light*3.)+.007*cos(light*2.);
+    float shine=(lobe+fillLight)*(.94+.065*sin(radial*68.)+.048*sin(spindle*4.));
+    float lacquer=baseBlack+.026*tracks+shine*(.35+.65*tracks);
+    lacquer+=groove*tracks*(.62+3.9*shine);
+    lacquer+=.045*ring(r,.961,.003)-.034*ring(r,.969,.003);
+    lacquer+=.085*ring(r,.978,.0025)+.165*ring(r,.989,.003)*(.68+.32*cos(b*2.));
+    lacquer-=.032*ring(r,.996,.0035);
+    lacquer+=.056*ring(r,label+.011,.0028)-.025*ring(r,label+.018,.004);
+    lacquer+=.036*ring(radial,inner-.007,.0028);
+    surface=vec3(lacquer*.994,lacquer,lacquer*1.026);
+    surface+=vec3(-.025,.024,.11)*lobe+vec3(.09,.037,-.05)*fillLight;
+`;
+let vinylCache;
+function paintVinyl(ctx,r,p,angle){
+  if(vinylCache?.label!==p){
+    const cv=newCanvas(1024),c=cv.getContext('2d');
+    c.translate(512,512);
+    if(c.createConicGradient){
+      const g=c.createConicGradient(-1.56,0,0);
+      for(let i=0;i<2;i++){
+        for(const [t,col] of [[0,'#101013'],[.11,'#17181c'],[.18,'#44454a'],[.20,'#606169'],[.24,'#37383d'],[.34,'#131316'],[.54,'#0e0e10'],[.71,'#27272a'],[.84,'#121215'],[1,'#101013']])g.addColorStop((i+t)*.5,col);
+      }
+      c.fillStyle=g;
+    }else c.fillStyle='#1b1b1d';
+    c.fillRect(-512,-512,1024,1024);
+    const line=(radius,width,col)=>{
+      c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.arc(0,0,radius*512,0,TAU);c.stroke();
+    };
+    for(let k=p+.045;k<.96;k+=.0045){
+      line(k,1,'#0005');line(k+.002,1,'#ffffff0b');
+    }
+    for(const t of [.18,.45,.665,.862])line(p+.045+(.915-p)*t,3,'#05050899');
+    for(const k of [p+.009,p+.036,.962,.98,.989])line(k,1.4,'#ffffff32');
+    vinylCache={label:p,cv};
+  }
+  ctx.save();ctx.rotate(Math.sin(angle)*.018);
+  ctx.drawImage(vinylCache.cv,-r,-r,r*2,r*2);ctx.restore();
 }
 
 // All scene units are relative to half the frame height. Depth is positive away from the camera.
@@ -2804,22 +2912,7 @@ void main(){
     surface+=.22*ring(r,.133,.006)+.21*ring(r,.168,.004);
     opacity*=smoothstep(.12-px,.12+px,r);
   }else{
-    // Grooves: fine modulation, breaks between tracks, polished runout and bevels.
-    float b=phi+.94-.018*sin(17.*r);
-    float lobe=beam(b,12.)*.152+beam(b+.105,49.)*.10+beam(b-.26,27.)*.048;
-    lobe+=beam(b-1.43,22.)*.058+beam(b-.14,260.)*.047;
-    lobe*=.94+.31*cos(b);
-    float groove=sin(r*792.+.4*sin(r*33.))*.026*(1.-smoothstep(.004,.007,px));
-    groove+=sin(r*391.)*.012+sin(r*116.)*.008+.009*cos(r*54.)+.006*sin(r*203.);
-    float cuts=band(r,.548,.556,px)+band(r,.677,.684,px)+band(r,.814,.820,px)+band(r,.903,.91,px);
-    float tracks=band(r,max(.36,label+.056),.965,px)*(1.-cuts);
-    float val=.042+.014*sin(3.*phi+.84)+.017*r+.013*sin(phi*2.);
-    val+=groove*tracks*(.75+3.*lobe)+lobe*(.56+.4*tracks)*(.9+.12*sin(r*49.));
-    val+=.016*tracks+.015*beam(4.*b,8.);
-    val+=.08*ring(r,.969,.003)+.045*ring(r,.974,.002)-.046*ring(r,.981,.004);
-    val+=.16*ring(r,.988,.003)*(.6+.45*cos(phi*3.))-.036*ring(r,.997,.004);
-    surface=vec3(val*.977,val,val*1.04);
-    surface+=ring(r,label+.013,.003)*.06;
+    ${vinylFragment}
     if(kind==2) {
       surface=mix(surface,photo*(.90+.06*cos(phi*2.))+groove+.74*lobe,1.-smoothstep(label-px,label+px,r));
       surface+=.035*ring(r,.366,.008)-.045*ring(r,.354,.004);
@@ -2856,7 +2949,7 @@ class Renderer {
     this.u=Object.fromEntries(['pass','kind','base','pose','tone','rot','panel'].map(key=>[key,gl.getUniformLocation(program,key)]));
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-    this.textures=new Map();
+    this.textures=new Map();this.versions=new WeakMap();
     this.white=document.createElement('canvas');this.white.width=this.white.height=1;
   }
   bind(img){
@@ -2869,7 +2962,15 @@ class Renderer {
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
       gl.generateMipmap(gl.TEXTURE_2D);
-    }else gl.bindTexture(gl.TEXTURE_2D,this.textures.get(img));
+      this.versions.set(img,img.revision);
+    }else{
+      gl.bindTexture(gl.TEXTURE_2D,this.textures.get(img));
+      if(img.revision!==this.versions.get(img)){
+        gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,img);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        this.versions.set(img,img.revision);
+      }
+    }
   }
   draw(p, spin, opts, media) {
     const rack=opts.layout==='collection'?shelfScene(p,spin,opts,media):null;
@@ -2971,6 +3072,7 @@ class FlatRenderer {
       }else circle(1,cd?'#ddd':'#171717');
       if(!cd)for(let k=.38;k<=.97;k+=.009)circle(k,null,'#0004',.0035);
       const p=o.size/100;
+      if(o.finish==='vinyl')paintVinyl(ctx,1,p,d.angle);
       ctx.save();circle(p);ctx.clip();ctx.rotate(d.angle);
       ctx.drawImage(arts.get(d.index),-p,-p,p*2,p*2);
       ctx.restore();
@@ -3025,9 +3127,9 @@ function waves(ctx,x,y,s,color){
 function jacketFor(item,index) {
   const title=item.title.trim(),id=pad(index+1);
   const key=JSON.stringify([title,index,opts.printing,opts.collection,media.length]);
-  if(item.jacket&&item.jacket.key===key&&item.jacket.img===item.img)return item.jacket.canvas;
+  if(item.jacket&&item.jacket.key===key&&item.jacket.img===item.img&&item.jacket.clip===item.clip)return compositeSleeve(item.jacket,item.clip);
   const cv=newCanvas(1024),ctx=cv.getContext('2d');
-  ctx.drawImage(item.img,0,0,1024,1024);
+  if(!item.clip)ctx.drawImage(item.img,0,0,1024,1024);
   if(opts.printing){
     // A cloth-bound spine and an embossed title on the image, with no outer typography.
     const shade=ctx.createLinearGradient(0,50,720,900);
@@ -3058,8 +3160,8 @@ function jacketFor(item,index) {
   ctx.fillStyle=edge;ctx.fillRect(0,0,43,1024);
   ctx.fillStyle='#fffcf955';ctx.fillRect(0,0,1024,2);
   ctx.fillStyle='#070e174d';ctx.fillRect(0,1020,1024,4);ctx.fillRect(1020,0,4,1024);
-  item.jacket={key,img:item.img,canvas:cv};
-  return cv;
+  item.jacket={key,img:item.img,...sleeveLayers(cv,item.clip,1024)};
+  return compositeSleeve(item.jacket,item.clip);
 }
 function surfaceFor(item,index) {
   const style=item.style;
@@ -3165,7 +3267,7 @@ $('typography').onchange=e=>{opts.printing=e.target.checked;editLabels();invalid
 const defaults={finish:'cd',layout:'sleeve',size:94,interval:2.5,spin:4,color:'#dfe4e6',back:null,printing:true,collection:'Coastlines'};
 Object.assign(defaults,{rack:'fan',lift:1});
 const opts={...defaults};
-const motionQuery=new URLSearchParams(location.search).get('motion');
+const motionQuery=new URLSearchParams(location.search).get('motion')||document.body.dataset.motion;
 if(['collection','wheel'].includes(motionQuery))opts.layout=motionQuery;
 if(motionQuery==='collection'&&new URLSearchParams(location.search).get('rack')==='straight')opts.rack='straight';
 let media=[], demo=true, drag=null, pos=0, target=0, angle=0, velocity=0;
@@ -3210,6 +3312,7 @@ async function loadSamples(){
   if(enter){opts.lift=0;openRack(1,1120,380)}
 }
 function replaceMedia(items,index=0,isSample=false) {
+  for(const m of media)if(m.clip&&!items.includes(m))disposeClip(m.clip);
   stop();resetRack();drag=null;media=items;demo=isSample;
   media.forEach((m,i)=>{m.title??='No. '+pad(i+1);m.style??=0;});
   if(!demo&&opts.collection===defaults.collection)opts.collection='Collection';
@@ -3253,12 +3356,11 @@ function replaceMedia(items,index=0,isSample=false) {
       const from=e.dataTransfer.getData('application/x-discflow');
       if(from!==''){e.preventDefault();reorder(Number(from),i)}
     };
-    tray.append(el);
+    el.classList.toggle('hasClip',!!item.clip);tray.append(el);
   });
   const add=document.createElement('button');add.innerHTML='<i data-icon="plus">'+icon('plus')+'</i>';
   add.className='addTile';add.title='导入素材';add.setAttribute('aria-label','添加封面');add.onclick=chooseMedia;
   tray.append(add);
-  $('libraryHint').textContent=(demo?'首次导入将替换示例 · ':'')+'拖动排序 · 支持照片或短视频';
   updateIndex();controls();syncRack();
 }
 function reorder(from,to){
@@ -3271,7 +3373,7 @@ function updateIndex(){
   $('current').textContent=pad(index+1);
   display.setAttribute('aria-valuenow',Math.max(1,index+1));
   if(index===active)return;
-  active=index;editLabels();
+  active=index;editLabels();syncClipUI();
   document.querySelectorAll('.selectArt').forEach((item,i)=>{
     item.setAttribute('aria-current',i===index?'true':'false');
     if(i===index){
@@ -3295,7 +3397,7 @@ function controls(){
   $('record').classList.toggle('active',!!recording);
   if(!recording)$('record').lastChild.textContent='录制手势';else $('record').lastChild.textContent='停止 '+durationLabel((performance.now()-recording.start)/1000);
   $('review').hidden=!take||!!recording;
-  $('review').disabled=busy||exporting;editLabels();
+  $('review').disabled=busy||exporting;editLabels();syncClipUI();
 }
 function ask(title,message,ok){
   $('confirmTitle').textContent=title;$('confirmText').textContent=message;
@@ -3321,6 +3423,7 @@ function refreshSettings(){
           stop();pos=target=Math.round(pos);velocity=0;resetRack();
           if(el.dataset.value==='collection'){opts.lift=0;openRack(1,1100,230)}
         }
+        if(key==='finish')selectSpin(el.dataset.value);
         opts[key]=el.dataset.value;
         if(key==='finish')opts.size={vinyl:52,cd:94,print:98}[opts.finish];
         refreshSettings();
@@ -3335,10 +3438,12 @@ function refreshSettings(){
     document.querySelector('output[for="'+key+'"]').value=(key==='interval'?opts[key].toFixed(1):opts[key])+unit;
     el.oninput=()=>{
       if(key==='interval'&&run)stop();
-      opts[key]=Number(el.value);refreshSettings();
+      if(key==='spin'){if(run?.review)stop();setSpeed(Number(el.value))}
+      else opts[key]=Number(el.value);
+      refreshSettings();
     };
   }
-  syncRack();
+  syncRack();syncClipUI();
   const colors=rgb(opts.color);
   stage.classList.toggle('dark',!!opts.back||colors[0]*.3+colors[1]*.6+colors[2]*.1<.5);
   const swatches=Array.from($('palette').children);
@@ -3364,7 +3469,7 @@ function palette(){
     $('palette').append(el);
   }
 }
-$('reset').onclick=()=>{stop();resetRack();Object.assign(opts,defaults,{collection:opts.collection});angle=0;target=Math.round(pos);refreshSettings();editLabels();notice('已重置画面设置')};
+$('reset').onclick=()=>{stop();resetRack();Object.assign(opts,defaults,{collection:opts.collection});resetSpin();angle=0;target=Math.round(pos);refreshSettings();editLabels();notice('已重置画面设置')};
 function getImage(file,w,h=w){
   const img=new Image(),url=URL.createObjectURL(file);img.src=url;
   return img.decode().then(()=>w?crop(img,w,h):rememberSource(img)).finally(()=>URL.revokeObjectURL(url));
@@ -3424,7 +3529,9 @@ async function frames(file,remaining){
   }finally{v.removeAttribute('src');v.load();URL.revokeObjectURL(url)}
 }
 async function importFiles(files){
-  if(locked()||!files.length)return;
+  if(locked()||!files.length||document.querySelector('dialog[open]'))return;
+  const mode=files.some(isVideoFile)?await chooseVideoMode():'frames';
+  if(!mode||locked())return;
   const old=demo?[]:media,add=[];let failed=0,truncated=false;
   busy=true;stop();controls();
   try{
@@ -3433,17 +3540,24 @@ async function importFiles(files){
       if(left<=0){truncated=true;break}
       notice('正在读取素材…',20000);
       try{
-        if(file.type.startsWith('video/')||/\.(mp4|mov|webm|m4v)$/i.test(file.name))add.push(...await frames(file,left));
+        if(isVideoFile(file)){
+          if(mode==='motion')add.push(await videoCover(file));
+          else add.push(...await frames(file,left));
+        }
         else {const src=await getImage(file,0);add.push(cover(crop(src,1024),file.name,src))}
       }catch{failed++}
     }
-    if(add.length)replaceMedia(old.concat(add),old.length);
+    if(add.length){
+      replaceMedia(old.concat(add),old.length);
+      if(add.some(item=>item.clip))focusSleeve();
+    }
     notice([add.length?'已导入 '+add.length+' 张封面':'',failed?failed+' 个文件无法读取，请检查格式':'',truncated?'最多可用 40 张封面':''].filter(Boolean).join(' · '));
   }finally{busy=false;controls()}
 }
 
 // Timeline samples store unwrapped indices and angles so that reversal and loops remain continuous.
 function autoplay(t,interval,count,start,initialAngle,radians) {
+  if(count===1&&hasSleeve())return [start,initialAngle+t*radians,1];
   const cycles=t/interval,step=Math.floor(cycles);
   if(opts.layout==='collection'){
     const span=Math.min(1.95,interval*.85);
@@ -3630,6 +3744,11 @@ function frame(now){
     dirty=true;
   }
   if(opts.layout==='collection'&&!run?.review&&rackLift)updateRackLift(now);
+  const canPreview=!busy&&!document.hidden&&!document.querySelector('dialog[open]');
+  if(canPreview&&!run&&!drag&&opts.finish==='vinyl'&&opts.spin>0&&(opts.layout!=='collection'||opts.lift>.01)){
+    angle+=dt*speed();dirty=true;
+  }
+  previewClip(canPreview);
   if(opts.layout==='collection'&&dirty)syncRack();
   if(recording){
     const t=(now-recording.start)/1000;
@@ -3676,6 +3795,7 @@ function showArt(){
   stage.fillStyle=cd?metal:'#161617';
   stage.fillRect(-c,-c,2*c,2*c);
   const r=c*opts.size/100;
+  if(opts.finish==='vinyl')paintVinyl(stage,c,r/c,0);
   stage.save();stage.beginPath();stage.arc(0,0,r,0,TAU);stage.clip();stage.drawImage(photo,-r,-r,r*2,r*2);stage.restore();
   stage.beginPath();stage.arc(0,0,c*(cd?.214:.03),0,TAU);
   stage.fillStyle=cd?metal:'#101010';stage.fill();
@@ -3693,6 +3813,7 @@ $('adjust').onclick=()=>{
   edit={...item,index,frame:{zoom:1,x:.5,y:.5,...item.frame},source:item.source||item.img};
   $('zoom').value=edit.frame.zoom;
   $('design').value=edit.style;$('design').disabled=!opts.printing;
+  $('applyAll').disabled=!opts.printing||media.length<2;
   $('adjustTitle').textContent='调整盘面 · '+pad(index+1);
   showArt();artEditor.showModal();
 };
@@ -3715,15 +3836,25 @@ artPreview.onpointermove=e=>{
 };
 artPreview.onpointerup=artPreview.onlostpointercapture=artPreview.onpointercancel=()=>artDrag=null;
 $('recenter').onclick=()=>{edit.frame={zoom:1,x:.5,y:.5};$('zoom').value=1;showArt()};
-$('applyArt').onclick=()=>{
+$('applyArt').onclick=()=>applyArtwork(false);
+$('applyAll').onclick=()=>applyArtwork(true);
+function applyArtwork(all){
   const item=media[edit.index];
-  item.frame=edit.frame;item.source=edit.source;item.style=edit.style;
-  item.img=makeArtwork(item.source,item.frame);
-  item.printed=null;item.cacheKey=null;
-  item.thumb=crop(item.img,196).toDataURL('image/jpeg',.91);
-  $('covers').children[edit.index].querySelector('img').src=item.thumb;dirty=true;
-  artEditor.close();
-};
+  const key='style';
+  for(const target of all?media:[item]){
+    if(opts.printing)target[key]=Number($('design').value);
+    target.printed=null;target.cacheKey=null;
+  }
+  const old=item.frame||{zoom:1,x:.5,y:.5};
+  if(['x','y','zoom'].some(k=>old[k]!==edit.frame[k])){
+    item.frame=edit.frame;item.source=edit.source;
+    item.img=makeArtwork(item.source,item.frame);
+    item.thumb=crop(item.img,196).toDataURL('image/jpeg',.91);
+    $('covers').children[edit.index].querySelector('img').src=item.thumb;
+  }
+  invalidate();artEditor.close();
+  if(all)notice('已将版式应用到全部 '+media.length+' 张唱片');
+}
 artEditor.onclose=()=>{edit=null;artDrag=null};
 
 // Drive the same scene at explicit timestamps for frame-accurate exports, independently of preview FPS.
@@ -3733,7 +3864,7 @@ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function videoJob(){
   const useTake=$('source').value==='take'&&take;
   const h=Number($('resolution').value),w=h*16/9,fps=Number($('fps').value);
-  const length=useTake?take.duration:opts.interval*media.length;
+  const length=useTake?take.duration:$('source').value==='clip'?media[0].clip.video.duration:opts.interval*media.length;
   const frames=Math.max(1,Math.round(length*fps));
   const timeMap=useTake?t=>sampleAt(take,t):t=>autoplay(t,opts.interval,media.length,0,0,speed());
   const bitrate=Math.round((h===1080?12500000:7000000)*(fps===60?1.45:1));
@@ -3741,7 +3872,7 @@ function videoJob(){
 }
 function summarize(){
   const job=videoJob();
-  $('summary').textContent='16:9 横屏 · '+job.length.toFixed(1)+' 秒 · 无声视频。'+($('source').value==='all'?'从第一张封面开始，轮播一遍。':'按录制时的动作和速度回放。');
+  $('summary').textContent='16:9 横屏 · '+job.length.toFixed(1)+' 秒 · 无声视频。'+($('source').value==='clip'?'按封套视频的原始时长播放一次。':$('source').value==='all'?'从第一张封面开始，轮播一遍。':'按录制时的动作和速度回放。');
 }
 function pane(which,title){
   for(const id of ['options','progressPane','result','failure'])$(id).hidden=id!==which;
@@ -3751,7 +3882,9 @@ function pane(which,title){
 function prepare(){
   pane('options','导出视频');
   $('source').options[1].disabled=!take;
-  $('source').value=take?'take':'all';
+  const fullClip=hasSleeve()&&media.length===1&&media[0].clip?.playing;
+  $('source').options[2].hidden=!fullClip;
+  $('source').value=take?'take':fullClip?'clip':'all';
   summarize();
 }
 $('source').onchange=summarize;
@@ -3779,8 +3912,9 @@ async function codecConfig(job){
     try{if((await VideoEncoder.isConfigSupported(config)).supported)return config}catch{}
   }
 }
-function renderAt(job,t){
+async function renderAt(job,t){
   const [x,rotation,lift=1]=job.timeMap(t);
+  if(job.clips.size)await seekCover(job,x,t);
   paper??=buildPaper();
   renderer.draw(x,rotation,{...opts,lift,back:paper},media);
 }
@@ -3800,7 +3934,7 @@ async function renderMP4(job,config){
       checkCancel();
       while(!failure&&encoder.encodeQueueSize>=5){await sleep(6);checkCancel()}
       if(failure)throw failure;
-      renderAt(job,i/job.fps);
+      await renderAt(job,i/job.fps);
       const frame=new VideoFrame(display,{timestamp:stamp(i),duration:stamp(i+1)-stamp(i),alpha:'discard'});
       try{encoder.encode(frame,{keyFrame:i%(job.fps*2)===0})}
       finally{frame.close()}
@@ -3817,7 +3951,7 @@ async function renderRealtime(job){
   const type=window.MediaRecorder&&['video/mp4;codecs=avc1.42E02A','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
   if(!type||!display.captureStream)throw Error('浏览器不支持视频编码，请用新版 Chrome 打开。');
   $('phase').textContent='兼容模式 · 正在实时录制';
-  renderAt(job,0);
+  await renderAt(job,0);
   const stream=display.captureStream(job.fps),chunks=[];
   try{
     const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:job.bitrate});
@@ -3830,7 +3964,7 @@ async function renderRealtime(job){
     while(!error&&!cancelFlag){
       const t=(performance.now()-start)/1000;
       if(t>=job.length)break;
-      renderAt(job,t);updateProgress(t/job.length);
+      await renderAt(job,t);updateProgress(t/job.length);
       await sleep(1000/job.fps*.6);
     }
     if(rec.state!=='inactive')rec.stop();
@@ -3845,13 +3979,19 @@ $('start').onclick=async()=>{
   cancelFlag=false;exporting=true;controls();
   pane('progressPane','导出视频');$('phase').textContent='正在逐帧渲染';updateProgress(0);
   try{
+    job.clips=new Map();
+    await stageClips(job);
     display.width=job.w;display.height=job.h;
     await sleep(20);
     const config=await codecConfig(job);checkCancel();
     let blob;
     if(config){
       try{blob=await renderMP4(job,config)}
-      catch(err){checkCancel();console.warn('MP4 编码失败，切换到实时录制',err)}
+      catch(err){
+        checkCancel();console.warn('MP4 编码失败，切换到实时录制',err);
+        job.previous=null;job.lastTime=0;
+        for(const [clip,state] of job.clips){state.elapsed=0;await seekClip(clip,0)}
+      }
     }
     if(!blob)blob=await renderRealtime(job);
     checkCancel();
@@ -3870,9 +4010,189 @@ $('start').onclick=async()=>{
       pane('failure','导出失败');
     }
   }finally{
+    await restoreClips(job);
     exporting=false;controls();resize();dirty=true;
   }
 };
+
+// The disc has its own clock. Pausing a sleeve never changes the spindle speed.
+const spinRates=new Map();
+let lastRPM=6;
+function resetSpin(){
+  lastRPM=6;
+  spinRates.clear();
+  spinRates.set('vinyl',matchMedia('(prefers-reduced-motion: reduce)').matches?0:lastRPM);
+}
+function setSpeed(rpm){
+  opts.spin=rpm;
+  if(run&&!run.review)run.angle=angle-(performance.now()-run.t)*speed()/1000;
+  if(opts.finish==='vinyl'&&rpm>0)lastRPM=rpm;
+}
+function selectSpin(next){
+  spinRates.set(opts.finish,opts.spin);
+  const restore=lastRPM;
+  setSpeed(spinRates.get(next)??defaults.spin);lastRPM=restore;
+}
+resetSpin();
+if((new URLSearchParams(location.search).get('finish')||document.body.dataset.finish)==='vinyl'){
+  selectSpin('vinyl');opts.finish='vinyl';opts.size=$('rimDesign')?62:52;
+}
+$('spinToggle').onclick=()=>{
+  if(locked())return;
+  if(run?.review)stop();
+  setSpeed(opts.spin?0:lastRPM);refreshSettings();
+};
+const hasSleeve=()=>opts.layout==='collection'||opts.layout==='sleeve';
+let previewing=null;
+function syncClipUI(){
+  const item=media[modIndex()],clip=item?.clip;
+  $('spinToggle').hidden=opts.finish!=='vinyl';
+  $('spinToggle').textContent=opts.spin?'暂停自转':'开始自转';
+  for(const id of ['addClip','loopClip','freezeClip','removeClip'])$(id).disabled=locked()||!item;
+  $('addClip').querySelector('span').textContent=clip?'更换视频':'封套视频';
+  $('clipMode').hidden=$('removeClip').hidden=!clip;
+  $('loopClip').setAttribute('aria-pressed',String(!!clip?.playing));
+  $('freezeClip').setAttribute('aria-pressed',String(!!clip&&!clip.playing));
+  $('libraryHint').textContent=clip?(hasSleeve()?'封套 '+pad(modIndex()+1)+' · 盘面保留原照片':'切换到收藏夹可查看封套视频'):
+    (demo?'首次导入将替换示例 · ':'')+(item?'拖动排序 · ':'')+'支持照片和短视频';
+}
+function disposeClip(clip){
+  const v=clip.video;
+  if(previewing===clip)previewing=null;
+  v.pause();v.removeAttribute('src');v.load();URL.revokeObjectURL(clip.url);
+}
+function focusSleeve(){
+  stop();drag=null;target=pos=Math.round(pos);velocity=0;resetRack();
+  if(!hasSleeve()){
+    opts.layout='collection';
+    refreshSettings();
+  }
+  dirty=true;
+}
+$('addClip').onclick=()=>{
+  if(locked()||!media.length)return;
+  stop();$('clipFile').click();
+};
+const isVideoFile=file=>file.type.startsWith('video/')||/\.(mp4|mov|webm|m4v)$/i.test(file.name);
+function chooseVideoMode(){
+  const dialog=$('videoChoice');
+  stop();dialog.returnValue='';
+  return new Promise(resolve=>{
+    dialog.onclose=()=>resolve(dialog.returnValue);
+    dialog.showModal();
+  });
+}
+async function loadClip(file){
+  const video=document.createElement('video');
+  video.preload='auto';video.playsInline=true;video.muted=true;video.loop=true;
+  const clip={url:URL.createObjectURL(file),video,playing:true};
+  try{
+    const ready=waitUntil(video,'loadeddata');video.src=clip.url;await ready;
+    if(!(Number.isFinite(video.duration)&&video.duration>0&&video.videoWidth&&video.videoHeight))throw Error();
+    return clip;
+  }catch(error){disposeClip(clip);throw error}
+}
+async function videoCover(file){
+  const clip=await loadClip(file);
+  try{
+    const src=rememberSource(clip.video);
+    return {...cover(crop(src,1024),file.name,src),clip};
+  }catch(error){disposeClip(clip);throw error}
+}
+$('clipFile').onchange=async e=>{
+  const file=e.target.files[0],item=media[modIndex()];e.target.value='';
+  if(!file||!item||locked())return;
+  stop();busy=true;controls();
+  try{
+    notice('正在读取封套视频…',20000);
+    const clip=await loadClip(file);
+    if(item.clip)disposeClip(item.clip);
+    item.clip=clip;
+    focusSleeve();
+    $('covers').children[media.indexOf(item)].classList.add('hasClip');
+    notice('已添加封套视频 · 盘面照片保持不变');
+  }catch{
+    notice('无法读取封套视频，请换用 H.264 编码的 MP4 文件');
+  }finally{busy=false;controls()}
+};
+$('removeClip').onclick=()=>{
+  const item=media[modIndex()];
+  if(!item?.clip||locked())return;
+  disposeClip(item.clip);delete item.clip;
+  $('covers').children[modIndex()].classList.remove('hasClip');
+  syncClipUI();dirty=true;
+};
+function clipMode(playing){
+  const clip=media[modIndex()]?.clip;
+  if(!clip||locked())return;
+  if(!hasSleeve())focusSleeve();
+  clip.playing=playing;
+  if(!playing){clip.video.pause();if(previewing===clip)previewing=null}
+  syncClipUI();dirty=true;
+}
+$('loopClip').onclick=()=>clipMode(true);
+$('freezeClip').onclick=()=>clipMode(false);
+function previewClip(visible){
+  const clip=visible&&hasSleeve()?media[modIndex()]?.clip:null;
+  const next=clip?.playing?clip:null;
+  if(previewing!==next){
+    previewing?.video.pause();previewing=next;
+    if(next)next.video.play().catch(err=>{
+      if(previewing!==next||err.name==='AbortError')return;
+      clipMode(false);notice('视频已定格，点击「循环」继续播放');
+    });
+    dirty=true;
+  }
+  if(next&&next.video.readyState>=2&&Math.abs(next.video.currentTime-(next.time??-1))>=1/60){
+    next.time=next.video.currentTime;dirty=true;
+  }
+}
+// Keep lettering, paper and binding cached on a transparent layer. The GPU only
+// receives new pixels for the moving jacket. surfaceFor always uses the still.
+function compositeSleeve(cache,clip){
+  if(!clip)return cache.face;
+  const video=clip.video;
+  if(cache.time===video.currentTime||video.readyState<2)return cache.face;
+  const {face,overlay}=cache,ctx=face.getContext('2d');
+  const w=face.width,h=cache.windowHeight;
+  const scale=Math.min(video.videoWidth/w,video.videoHeight/h),sw=w*scale,sh=h*scale;
+  ctx.drawImage(video,(video.videoWidth-sw)/2,(video.videoHeight-sh)/2,sw,sh,0,0,w,h);
+  ctx.drawImage(overlay,0,0);
+  cache.time=video.currentTime;
+  face.revision=(face.revision||0)+1;
+  return face;
+}
+function sleeveLayers(still,clip,windowHeight){
+  return clip?{clip,face:newCanvas(still.width),overlay:still,windowHeight}:{face:still};
+}
+// During export the media playhead is driven by output timestamps, not wall time.
+// Each sleeve advances only while selected. A frozen sleeve is never sought.
+async function seekClip(clip,time){
+  const v=clip.video;
+  if(!v.seeking&&Math.abs(v.currentTime-time)<.0001&&v.readyState>=2)return;
+  const ready=waitUntil(v,'seeked',8000);
+  v.currentTime=time;
+  await ready;
+}
+async function stageClips(job){
+  if(!hasSleeve())return;
+  previewing?.video.pause();previewing=null;
+  for(const {clip} of media){
+    if(!clip?.playing)continue;
+    job.clips.set(clip,{resume:clip.video.currentTime,elapsed:0});
+    await seekClip(clip,0);checkCancel();
+  }
+}
+async function seekCover(job,x,t){
+  const clip=media[wrap(Math.round(x),media.length)].clip;
+  const state=job.clips.get(clip);
+  if(job.previous&&t>job.lastTime)job.previous.elapsed+=t-job.lastTime;
+  job.lastTime=t;job.previous=state;
+  if(state)await seekClip(clip,state.elapsed%clip.video.duration);
+}
+async function restoreClips(job){
+  await Promise.allSettled(Array.from(job.clips,([clip,state])=>seekClip(clip,state.resume)));
+}
 
 let rackLift=null,rackMove=null;
 function resetRack(){
