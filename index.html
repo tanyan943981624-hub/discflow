@@ -388,14 +388,28 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
 #sleeveChooser{width:min(830px,94vw);max-height:94dvh;overflow:auto;overscroll-behavior:contain}
 #sleeveChooser h3,#sleeveChooser label{font-size:14px;font-weight:500;line-height:1.3}
 .sleeveBody{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:28px}
-.proofPlate{display:grid;place-items:center;min-width:0;background:#ededea;border-radius:11px;padding:8%}
+.proofPlate{display:grid;place-items:center;align-self:center;width:100%;min-width:0;background:#ededea;border-radius:11px;padding:8%}
 #sleevePreview{display:block;width:100%;max-width:100%;height:auto;box-shadow:0 1px 4px #261f1b3b,0 9px 21px -3px #261f1b38}
-.sleeveOptions{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-#sleeveLayouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.sleeveOptions{display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+#sleeveLayouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px}
 #sleeveLayouts button{display:flex;flex-direction:column;gap:5px;padding:7px 4px;border:1px solid #e3e2de;border-radius:9px;font-size:12px;color:#605f5b}
 #sleeveLayouts button[aria-pressed=true]{background:#f8f7f4;border-color:#181716;box-shadow:inset 0 0 0 .6px #181716;color:#141412;font-weight:500}
 #sleeveLayouts button:hover{border-color:#837f79}
-#sleeveLayouts canvas{width:43px;height:43px;box-shadow:0 1px 3px #30211740}
+#sleeveLayouts canvas{width:40px;height:40px;box-shadow:0 1px 3px #30211740}
+#sleeveLayouts [data-sleeve=opening]{grid-column:span 2;flex-direction:row;gap:10px}
+.sleeveInk .row{gap:9px}
+#sleeveScope{font-size:12px;border:0;min-width:0;padding:4px 0;color:#686660;background:transparent}
+#sleeveHex{width:83px;text-align:center;border:1px solid #e0dfdb;background:#fafaf9;border-radius:6px;margin-left:auto;padding:5px 3px;line-height:1.4;font:12px "IBM Plex Mono",monospace;letter-spacing:.03em}
+#sleevePalette{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:9px}
+#sleevePalette button,#sleeveSpectrum{width:26px;height:26px;border:1px solid #0002;border-radius:50%;background:var(--inkSample);position:relative}
+#sleevePalette button::before{content:"";position:absolute;inset:-4px}
+#sleevePalette [data-ink=""]{border-radius:7px;color:#494642;font-size:12px;width:40px}
+#sleevePalette [aria-pressed=true],#sleeveSpectrum.picked{outline:1.7px solid #242321;outline-offset:2px}
+#sleevePalette [data-ink=""][aria-pressed=true]{outline:none;border-color:#252421;color:#191816;background:#f5f4ef}
+#sleevePalette button:hover{box-shadow:0 1px 5px #0002}
+#sleeveSpectrum{border:0;background:radial-gradient(circle,var(--center) 45%,transparent 48%),conic-gradient(#ff757e,#fac957,#7adf98,#7bc5ee,#aa92f6,#ff757e);overflow:hidden;flex-shrink:0}
+#sleeveSpectrum:focus-within{outline:2px solid #ff9565;outline-offset:2px}
+#sleevePick{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .sleeveFace{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:7px;margin-top:9px}
 .sleeveFace button,.sleeveFace select{border-radius:8px;min-height:36px;background:#fafaf9;border:1px solid var(--border)}
 .sleeveFace select{width:100%;font-size:13px;padding:6px}
@@ -409,17 +423,33 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
   #sleeveChooser>.row{margin-bottom:12px}
   .sleeveBody{display:flex;flex-direction:column;gap:14px}
   .proofPlate{padding:14px}
-  #sleevePreview{width:min(100%,30dvh)}
-  .sleeveOptions{gap:12px}
+  #sleevePreview{width:min(100%,27dvh)}
+  .sleeveOptions{gap:10px}
+  #sleevePalette{margin-top:6px}
   #sleeveLayouts{gap:6px;margin-top:6px}
-  #sleeveLayouts button{flex-direction:row;font-size:11px;padding:7px 1px}
+  #sleeveLayouts button{flex-direction:column;font-size:11px;padding:4px 1px;gap:4px}
   #sleeveLayouts canvas{width:25px;height:25px}
   .sleeveFace{margin-top:6px}
   #sleeveChooser .actions{margin-top:14px;gap:8px}
   #sleeveChooser .actions button{font-size:13px;padding-inline:10px}
   #sleeveChooser #sleeveDefaults{padding-inline:0}
 }
+@media(max-width:420px),(min-width:721px) and (max-width:810px){
+  #sleevePalette button,#sleeveSpectrum{width:23px;height:23px}
+  #sleevePalette button[data-ink=""]{width:36px;height:25px}
+}
+@media(max-height:825px) and (max-width:720px){
+  #sleevePreview{width:min(100%,22dvh)}
+  #sleeveChooser>.row{margin-bottom:7px}
+  .proofPlate{padding:9px}
+  #sleeveLayouts canvas{width:21px;height:21px}
+  .sleeveBody{gap:10px}
+}
 @media(max-width:370px){#sleeveLayouts canvas{width:18px;height:18px}#sleeveDefaults i{display:none}}
+@media(max-height:715px) and (max-width:720px){
+  #sleevePreview{width:min(100%,18dvh)}
+  #sleeveChooser .actions{margin-top:10px}
+}
 
 /* WindSong
 Copyright 2013 The WindSong Project Authors (https://github.com/googlefonts/windsong)
@@ -1392,7 +1422,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <div id="sleeveStyleRow" hidden>
         <label for="sleeveStyleButton">封套排版</label>
-        <button id="sleeveStyleButton" aria-label="调整封套排版、字体和字号" aria-haspopup="dialog"><span id="sleeveStyleName"></span><span id="sleeveSample" aria-hidden="true"></span></button>
+        <button id="sleeveStyleButton" aria-label="调整封套排版、字体、颜色和字号" aria-haspopup="dialog"><span id="sleeveStyleName"></span><span id="sleeveSample" aria-hidden="true"></span></button>
       </div>
     </section>
     <section class="settings motion">
@@ -1461,6 +1491,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <button id="nextFont" aria-label="下一款字体"></button>
         </div>
       </div>
+      <div class="sleeveInk">
+        <div class="row">
+          <label for="sleevePick">字体颜色</label>
+          <select id="sleeveScope" aria-label="字体颜色应用范围">
+            <option value="all">全部文字</option><option value="title">仅标题</option>
+          </select>
+          <input id="sleeveHex" type="text" aria-label="十六进制颜色值" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters">
+        </div>
+        <div id="sleevePalette" role="group" aria-label="字体颜色">
+          <button data-ink="" title="恢复当前版式原色">原色</button>
+          <span id="sleeveSpectrum" title="自选颜色"><input id="sleevePick" type="color" aria-label="自选字体颜色"></span>
+        </div>
+      </div>
       <div class="slider"><div class="row"><label for="sleeveSize">标题字号</label><output id="sleeveValue" for="sleeveSize"></output></div>
         <input type="range" min="35" max="100" step="1" id="sleeveSize" value="60"></div>
       <div class="row"><label for="sleeveInfo">显示专辑名</label><input type="checkbox" id="sleeveInfo" checked></div>
@@ -1497,7 +1540,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <ol>
     <li><b>我的专辑</b>点击「保存专辑」为作品命名。下次用同一浏览器打开「我的专辑」，点击封面继续编辑。可新建空白专辑，也可将当前作品另存为一张新专辑。</li>
     <li><b>导入素材</b>首次导入会替换示例。导入视频时，选「动态封套」可用首帧做静态盘面，也可选「拆成静帧」生成多张唱片。</li>
-    <li><b>封套排版</b>选择「收藏夹」并开启排版，点「封套排版」切换版式、字体和字号。整张专辑共用排版，各首标题单独保留。</li>
+    <li><b>封套排版</b>选择「收藏夹」并开启排版，点「封套排版」切换版式、字体、颜色和字号。可只改标题颜色，点「原色」恢复当前版式的配色。整张专辑共用排版，各首标题单独保留。</li>
     <li><b>封套视频</b>选中一张唱片，在缩略图下点「封套视频」。封套可静音循环，点「定格」保留当前帧。盘面沿用原照片，黑胶自转可单独暂停。视频仅在有封套的动效中显示。</li>
     <li><b>画布背景</b>先选底色，再点图片图标上传背景。拖动「背景图透明度」可调节图片浓淡，0% 只显示底色，100% 显示原图。导出时保留该效果。</li>
     <li><b>封套字体</b>选择「收藏夹」并开启排版，点击「封套字体」可预览当前标题并为整张专辑选字。盘面标题的版式仍可单独设置。</li>
@@ -3514,9 +3557,16 @@ const sleeveLayouts=[
   {id:'obi',name:'唱片侧标',rect:[82,0,814,896]},
   {id:'night',name:'夜场',rect:[0,0,896,824]},
   {id:'post',name:'邮戳',rect:[0,0,896,896]},
-  {id:'linen',name:'素笺',rect:[0,0,896,822]}
+  {id:'linen',name:'素笺',rect:[0,0,896,822]},
+  {id:'opening',name:'片头字幕',rect:[0,0,896,896]}
 ];
-const sleeveDefaults={sleeveFont:'windsong',sleeveLayout:'paper',sleeveSize:60,sleeveInfo:true};
+const sleeveDefaults={sleeveFont:'italiana',sleeveLayout:'opening',sleeveSize:60,sleeveInfo:true,sleeveColor:'',sleeveScope:'all'};
+function sleeveBaseColor(id){
+  if(id==='opening')return '#fff8e6';
+  if(id==='night'||id==='sign')return '#fff9eb';
+  if(id==='post')return '#a22d20';
+  return '#25211d';
+}
 function sleeveStyle(id){return sleeveStyles.find(s=>s.id===id)||sleeveStyles[0]}
 function sleeveLayout(id){return sleeveLayouts.find(s=>s.id===id)||sleeveLayouts[0]}
 function sleeveTypeface(style,size){
@@ -3548,11 +3598,12 @@ function drawSleeveLabel(g,o,title,series,num){
   const song=parts.song,code=parts.code,album=o.sleeveInfo===false?'':series.trim();
   const factor=(o.sleeveSize??sleeveDefaults.sleeveSize)/100;
   const dark='#25211d',red='#a22d20',cream='#fff9eb',grey='#56514a';
+  const custom=o.sleeveColor||'',secondary=o.sleeveScope==='title'?'':custom;
   const meta=(s,x,y,align,ink,w=156,size=16,tracking=1.3)=>
-    drawSleeveText(g,s,size+'px "IBM Plex Mono", "PingFang SC", sans-serif',x,y,w,23,align,ink,tracking);
+    drawSleeveText(g,s,size+'px "IBM Plex Mono", "PingFang SC", sans-serif',x,y,w,23,align,secondary||ink,tracking);
   function heading(x,y,w,h,align,ink,k=1,tilt=0){
-    const tracking=f.id==='italiana'?.9:f.id==='plex'?.2:0;
-    drawSleeveText(g,song,sleeveTypeface(f,f.size*factor*k),x,y,w,h,align,ink,tracking,tilt);
+    const tracking=f.id==='italiana'?(d.id==='opening'?2.4:.9):f.id==='plex'?.2:0;
+    drawSleeveText(g,song,sleeveTypeface(f,f.size*factor*k),x,y,w,h,align,custom||ink,tracking,tilt);
   }
   function rule(x,y,w,color,thick=1){g.fillStyle=color;g.fillRect(x,y,w,thick)}
   function circle(x,y,r,color,fill=false){
@@ -3565,7 +3616,20 @@ function drawSleeveLabel(g,o,title,series,num){
     g.fillStyle=shade;g.fillRect(0,644,896,252);
   }
   g.save();
-  if(d.id==='paper'){
+  if(d.id==='opening'){
+    const ivory=sleeveBaseColor(d.id);
+    const top=g.createLinearGradient(0,0,0,338);
+    top.addColorStop(0,'#100f0bb8');top.addColorStop(1,'#100e0800');
+    g.fillStyle=top;g.fillRect(0,0,896,338);
+    g.shadowColor='#10080077';g.shadowBlur=4;
+    heading(448,93,565,62,'center',ivory,1.35);
+    meta([code,album].filter(Boolean).join('     /     '),448,153,'center',ivory,390,15,2.3);
+    // Four-point glint above the opening credits.
+    g.save();g.translate(448,42);g.beginPath();g.moveTo(0,-10);
+    for(let n=0;n<4;n++){g.quadraticCurveTo(.55,-.7,10,0);g.rotate(Math.PI/2)}
+    g.fillStyle=secondary||ivory;g.fill();g.restore();
+    rule(388,41,38,secondary||'#fffcdfad');rule(470,41,38,secondary||'#fffcdfad');
+  }else if(d.id==='paper'){
     // The print leaves a warm margin on all four sides.
     g.strokeStyle='#30221025';g.lineWidth=1;g.strokeRect(24,20,852,796);
     heading(45,855,album?485:650,55,'left',dark);
@@ -3718,7 +3782,7 @@ function shelfHit(p,x,y){
 const shelfCache=new WeakMap();
 function shelfArt(item,index,o){
   if(o.printing)prepareSleeveType(o.sleeveFont);
-  const key=JSON.stringify([o.collection,o.printing,item.title,index,o.sleeveFont,o.sleeveLayout,o.sleeveSize,o.sleeveInfo,sleeveFontRevision]);
+  const key=JSON.stringify([o.collection,o.printing,item.title,index,o.sleeveFont,o.sleeveLayout,o.sleeveSize,o.sleeveInfo,o.sleeveColor,o.sleeveScope,sleeveFontRevision]);
   const cached=shelfCache.get(item);
   if(cached?.img===item.img&&cached.key===key&&cached.clip===item.clip){
     compositeSleeve(cached,item.clip);return cached;
@@ -5701,6 +5765,49 @@ function syncSleeveType(){
 (function initSleeveUI(){
   const dialog=$('sleeveChooser'),fonts=$('sleeveFont'),size=$('sleeveSize'),list=$('sleeveLayouts');
   let draft=null,index=0,still=null;
+  const picker=$('sleevePick'),hex=$('sleeveHex'),scope=$('sleeveScope'),palette=$('sleevePalette');
+  const swatches=[
+    ['墨黑','#211f1b'],['纯白','#ffffff'],['象牙白','#fff8e6'],['浅金','#efcd89'],
+    ['朱红','#bd3d30'],['樱粉','#ebaead'],['雾蓝','#9cbad8'],['松绿','#285044']
+  ];
+  for(const [name,color] of swatches){
+    const swatch=document.createElement('button');
+    swatch.title=name;swatch.setAttribute('aria-label',name);swatch.dataset.ink=color;
+    swatch.style.setProperty('--inkSample',color);
+    palette.insertBefore(swatch,$('sleeveSpectrum'));
+  }
+  const inkButtons=Array.from(palette.querySelectorAll('[data-ink]'));
+  function syncInk(){
+    const selected=draft.sleeveColor,actual=selected||sleeveBaseColor(draft.sleeveLayout);
+    scope.value=draft.sleeveScope;
+    if(document.activeElement!==hex)hex.value=actual.toUpperCase();
+    if(picker.value!==actual)picker.value=actual;
+    for(const b of inkButtons)b.setAttribute('aria-pressed',String(b.dataset.ink===selected));
+    const free=!inkButtons.some(b=>b.dataset.ink===selected);
+    $('sleeveSpectrum').classList.toggle('picked',free);
+    $('sleeveSpectrum').style.setProperty('--center',free?actual:'#fff');
+  }
+  function setInk(color){
+    if(!draft)return;
+    draft.sleeveColor=color;paint();
+  }
+  for(const b of inkButtons)b.onclick=()=>setInk(b.dataset.ink);
+  picker.oninput=()=>setInk(picker.value);
+  picker.onchange=picker.oninput;
+  scope.onchange=()=>{draft.sleeveScope=scope.value;paint()};
+  hex.onfocus=()=>hex.select();
+  hex.oninput=()=>{
+    const v=hex.value.trim().replace(/^#/,'');
+    if(/^[0-9a-f]{6}$/i.test(v))setInk('#'+v.toLowerCase());
+  };
+  hex.onblur=()=>{
+    if(!draft)return;
+    const v=hex.value.trim().replace(/^#/,'');
+    if(/^[0-9a-f]{3}$/i.test(v))setInk('#'+[...v.toLowerCase()].map(ch=>ch+ch).join(''));
+    hex.value=(draft.sleeveColor||sleeveBaseColor(draft.sleeveLayout)).toUpperCase();
+  };
+  hex.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();hex.blur()}};
+
   for(const style of sleeveStyles)fonts.add(new Option(style.num+'  '+style.name,style.id));
   for(const design of sleeveLayouts){
     const choice=document.createElement('button');
@@ -5711,6 +5818,7 @@ function syncSleeveType(){
   }
   function paint(thumbnails=true){
     if(!draft||!dialog.open)return;
+    syncInk();
     const info=$('sleeveInfo');
     fonts.value=draft.sleeveFont;size.value=draft.sleeveSize;info.checked=draft.sleeveInfo;
     $('sleeveValue').value=size.value+'%';
@@ -5738,7 +5846,8 @@ function syncSleeveType(){
     const item=media[index],video=item.clip?.video;
     still=video&&video.readyState>=2?video:item.img;
     draft={sleeveFont:sleeveStyle(opts.sleeveFont).id,sleeveLayout:sleeveLayout(opts.sleeveLayout).id,
-      sleeveSize:opts.sleeveSize,sleeveInfo:opts.sleeveInfo};
+      sleeveSize:opts.sleeveSize,sleeveInfo:opts.sleeveInfo,
+      sleeveColor:opts.sleeveColor||'',sleeveScope:opts.sleeveScope||'all'};
     dialog.showModal();paint();
     Promise.all(sleeveStyles.map(s=>prepareSleeveType(s.id))).then(()=>paint());
   };
