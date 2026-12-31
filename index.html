@@ -5,7 +5,7 @@
 <title>Stillspin</title>
 <meta name="description" content="选择照片或短视频，制作海报风格的横屏唱片动画。可拖动切换唱片、录制手势并导出视频。">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Discflow · After Hours · 飞入版">
+<meta property="og:title" content="Stillspin">
 <meta property="og:description" content="选择照片或短视频，制作海报风格的横屏唱片动画。可拖动切换唱片、录制手势并导出视频。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fafaf9">
@@ -387,7 +387,7 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
         <circle r="17.5"/><g stroke="#fff" fill="none" stroke-width="1.1" stroke-linecap="round"><path d="M-14 0a14 14 0 0 1 14-14M14 0a14 14 0 0 1-14 14"/><path d="M-11 0a11 11 0 0 1 11-11M11 0a11 11 0 0 1-11 11"/></g>
         <circle fill="#ff5b28" r="7.5"/><circle r="1.65"/>
       </g>
-    </svg>Discflow</div>
+    </svg>Stillspin</div>
     <button id="openAlbums" class="quiet" aria-label="我的专辑" aria-haspopup="dialog"><i data-icon="albums"></i>我的专辑<span id="activeAlbum" hidden></span></button>
   </div>
   <div class="tools"><button id="help" class="quiet" title="使用指南"><i data-icon="help"></i><span>使用指南</span></button>
@@ -4038,7 +4038,7 @@ $('start').onclick=async()=>{
     $('movie').src=resultURL;
     $('stats').textContent=ext.toUpperCase()+' · '+job.w+' × '+job.h+' · '+job.length.toFixed(1)+' 秒 · '+(blob.size/1048576).toFixed(1)+' MB';
     $('save').href=resultURL;
-    $('save').download='Discflow-'+Date.now()+'.'+ext;
+    $('save').download='Stillspin-'+Date.now()+'.'+ext;
     pane('result','视频已生成');$('movie').play().catch(()=>{});
   }catch(error){
     if(cancelFlag)prepare();
