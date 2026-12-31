@@ -257,14 +257,6 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
   .format{left:4px;bottom:2px}
   #hint{font-size:9px;bottom:3%}
 }
-#artEditor{max-height:94dvh}
-#artPreview{width:min(295px,36vh,88%);height:auto;display:block;margin:15px auto;border-radius:50%;background:var(--page);touch-action:none;cursor:grab;box-shadow:0 2px 7px #1112}
-#artPreview:active{cursor:grabbing}
-#artEditor .field{margin:18px 0}
-#artEditor .row{margin-bottom:10px}
-#artEditor .actions{margin-top:20px}
-#artEditor .caption{text-align:center;margin:12px 0 24px}
-#recenter{margin-right:auto}
 #adjust{font-size:13px}
 @media (max-width:680px){#adjust{font-size:12px}#library .tools{gap:12px}#adjust i{display:none}}
 @media (min-width:941px) and (max-height:870px){
@@ -282,9 +274,6 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
 .mini.cd:after{position:relative;background:radial-gradient(#f8f8f7 0 23%,#989da0 25%,#e3e3e3 30%,#bbbcc0 39%,#f7f7f7 42%,#acacac 44%,transparent 47%)}
 .mini.vinyl:after{width:56%;height:56%;background:radial-gradient(#ddd 0 6%,#333 7%,transparent 9%),var(--photo) center/cover}
 
-#artEditor .field{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
-#design{width:100%;min-width:0;height:39px}
-#applyAll{font-size:13px;padding:0 12px;height:39px}
 .videoRow,.clipTools,#clipMode{display:flex;align-items:center}
 .videoRow{justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
 .clipTools{gap:12px}
@@ -297,9 +286,6 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
 .cover.hasClip .selectArt::after{content:"";position:absolute;right:6px;bottom:6px;width:18px;height:17px;border-radius:5px;background:#111b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 3l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/13px no-repeat}
 #spinToggle{margin:0 auto 0 10px;border-radius:6px;padding:3px 8px;background:#f3f3f2;color:#444;font-size:11px}
 @media(max-width:410px){
-  #artEditor .field{gap:6px;font-size:13px}
-  #applyAll{padding:0 8px;font-size:12px}
-  #design{font-size:12px;padding-inline:4px}
   .clipTools{gap:8px}
   #clipMode button{padding:5px 10px}
 }
@@ -397,19 +383,19 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
 #sleeveLayouts button:hover{border-color:#837f79}
 #sleeveLayouts canvas{width:40px;height:40px;box-shadow:0 1px 3px #30211740}
 #sleeveLayouts [data-sleeve=opening]{grid-column:span 2;flex-direction:row;gap:10px}
-.sleeveInk .row{gap:9px}
-#sleeveScope{font-size:12px;border:0;min-width:0;padding:4px 0;color:#686660;background:transparent}
-#sleeveHex{width:83px;text-align:center;border:1px solid #e0dfdb;background:#fafaf9;border-radius:6px;margin-left:auto;padding:5px 3px;line-height:1.4;font:12px "IBM Plex Mono",monospace;letter-spacing:.03em}
-#sleevePalette{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:9px}
-#sleevePalette button,#sleeveSpectrum{width:26px;height:26px;border:1px solid #0002;border-radius:50%;background:var(--inkSample);position:relative}
-#sleevePalette button::before{content:"";position:absolute;inset:-4px}
-#sleevePalette [data-ink=""]{border-radius:7px;color:#494642;font-size:12px;width:40px}
-#sleevePalette [aria-pressed=true],#sleeveSpectrum.picked{outline:1.7px solid #242321;outline-offset:2px}
-#sleevePalette [data-ink=""][aria-pressed=true]{outline:none;border-color:#252421;color:#191816;background:#f5f4ef}
-#sleevePalette button:hover{box-shadow:0 1px 5px #0002}
-#sleeveSpectrum{border:0;background:radial-gradient(circle,var(--center) 45%,transparent 48%),conic-gradient(#ff757e,#fac957,#7adf98,#7bc5ee,#aa92f6,#ff757e);overflow:hidden;flex-shrink:0}
-#sleeveSpectrum:focus-within{outline:2px solid #ff9565;outline-offset:2px}
-#sleevePick{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+:is(.sleeveInk,.discInk) .row{gap:9px}
+:is(#sleeveScope,#discScope){font-size:12px;border:0;min-width:0;padding:4px 0;color:#686660;background:transparent}
+:is(#sleeveHex,#discHex){width:83px;text-align:center;border:1px solid #e0dfdb;background:#fafaf9;border-radius:6px;margin-left:auto;padding:5px 3px;line-height:1.4;font:12px "IBM Plex Mono",monospace;letter-spacing:.03em}
+:is(#sleevePalette,#discPalette){display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:9px}
+:is(#sleevePalette,#discPalette) button,:is(#sleeveSpectrum,#discSpectrum){width:26px;height:26px;border:1px solid #0002;border-radius:50%;background:var(--inkSample);position:relative}
+:is(#sleevePalette,#discPalette) button::before{content:"";position:absolute;inset:-4px}
+:is(#sleevePalette,#discPalette) [data-ink=""]{border-radius:7px;color:#494642;font-size:12px;width:40px}
+:is(#sleevePalette,#discPalette) [aria-pressed=true],:is(#sleeveSpectrum,#discSpectrum).picked{outline:1.7px solid #242321;outline-offset:2px}
+:is(#sleevePalette,#discPalette) [data-ink=""][aria-pressed=true]{outline:none;border-color:#252421;color:#191816;background:#f5f4ef}
+:is(#sleevePalette,#discPalette) button:hover{box-shadow:0 1px 5px #0002}
+:is(#sleeveSpectrum,#discSpectrum){border:0;background:radial-gradient(circle,var(--center) 45%,transparent 48%),conic-gradient(#ff757e,#fac957,#7adf98,#7bc5ee,#aa92f6,#ff757e);overflow:hidden;flex-shrink:0}
+:is(#sleeveSpectrum,#discSpectrum):focus-within{outline:2px solid #ff9565;outline-offset:2px}
+:is(#sleevePick,#discPick){position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .sleeveFace{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:7px;margin-top:9px}
 .sleeveFace button,.sleeveFace select{border-radius:8px;min-height:36px;background:#fafaf9;border:1px solid var(--border)}
 .sleeveFace select{width:100%;font-size:13px;padding:6px}
@@ -425,7 +411,7 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
   .proofPlate{padding:14px}
   #sleevePreview{width:min(100%,27dvh)}
   .sleeveOptions{gap:10px}
-  #sleevePalette{margin-top:6px}
+  :is(#sleevePalette,#discPalette){margin-top:6px}
   #sleeveLayouts{gap:6px;margin-top:6px}
   #sleeveLayouts button{flex-direction:column;font-size:11px;padding:4px 1px;gap:4px}
   #sleeveLayouts canvas{width:25px;height:25px}
@@ -435,8 +421,8 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
   #sleeveChooser #sleeveDefaults{padding-inline:0}
 }
 @media(max-width:420px),(min-width:721px) and (max-width:810px){
-  #sleevePalette button,#sleeveSpectrum{width:23px;height:23px}
-  #sleevePalette button[data-ink=""]{width:36px;height:25px}
+  :is(#sleevePalette,#discPalette) button,:is(#sleeveSpectrum,#discSpectrum){width:23px;height:23px}
+  :is(#sleevePalette,#discPalette) button[data-ink=""]{width:36px;height:25px}
 }
 @media(max-height:825px) and (max-width:720px){
   #sleevePreview{width:min(100%,22dvh)}
@@ -449,6 +435,80 @@ progress,video{width:100%;accent-color:var(--accent);border-radius:10px;display:
 @media(max-height:715px) and (max-width:720px){
   #sleevePreview{width:min(100%,18dvh)}
   #sleeveChooser .actions{margin-top:10px}
+}
+
+#artEditor{width:min(898px,95vw);max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+#artEditor .row{margin:0}
+#artEditor h3,#artEditor label{font-size:14px;font-weight:500;line-height:1.35}
+#artEditor .artHead{margin-bottom:17px}
+.artBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:30px}
+#artDetail{position:absolute;top:9px;right:9px;width:31px;height:31px;border-radius:8px;background:#fffdfbde;color:#393936}
+#artDetail:hover{background:white}
+#artDetail i{width:16px;height:16px}
+#artDetail[aria-pressed=false] i:last-child,#artDetail[aria-pressed=true] i:first-child{display:none}
+.artWell{position:relative;border-radius:13px;padding:7.5%;background:linear-gradient(140deg,#f4f4f2,#e8e8e6);display:grid;place-items:center}
+#artPreview{width:100%;height:auto;display:block;border-radius:50%;touch-action:none;cursor:grab;background:#f9f9f7;box-shadow:0 1px 3px #14151744,0 10px 19px -5px #19191d47}
+#artPreview:active{cursor:grabbing}
+.artLeft>.slider{margin-top:19px}
+#artEditor .artNote{font-size:12px;color:#81817c;gap:6px;margin-top:5px}
+#recenter{font-size:12px}
+#recenter i{width:14px;height:14px}
+.artRight{min-width:0}
+.artTabs{display:inline-flex;padding:3px;background:#f0f0ee;border-radius:8px}
+.artTabs button{font-size:12px;color:#73736e;min-width:56px;height:25px;border-radius:6px}
+.artTabs [aria-pressed=true]{background:white;color:#171717;box-shadow:0 1px 3px #18171615;font-weight:500}
+#design{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:11px}
+#design button{flex-direction:column;gap:7px;border:1px solid #e6e5e2;padding:10px 0 8px;font-size:12px;border-radius:11px;position:relative;color:#565653}
+#design canvas{display:block;width:68%;border-radius:50%;background:#f5f5f3;box-shadow:0 1px 4px #1113;flex-shrink:0}
+#design button:hover{background:#fafaf8;border-color:#999}
+#design [aria-pressed=true]{background:#f7f7f5;border-color:#161615;color:#181817;box-shadow:inset 0 0 0 .7px #171716;font-weight:500}
+#design [aria-pressed=true]::after{position:absolute;content:"";right:5px;top:5px;width:6px;height:6px;background:#fb5627;border-radius:50%}
+#discTypography{margin-top:18px;display:grid;gap:18px}
+.discFontLine{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);gap:18px}
+#discFont{display:block;width:100%;min-width:0;margin-top:7px;font-size:13px;padding:7px 8px;height:36px}
+#discSize{margin-top:15px}
+#artMessage{border:1px dashed #deddd8;border-radius:10px;font-size:13px;line-height:1.65;margin-top:17px;color:#74736c;padding:17px;background:#fbfbfa}
+#artEditor .actions{border-top:1px solid #e8e7e3;margin-top:16px;padding-top:18px}
+#applyAll{margin-right:auto}
+@media(max-width:800px){
+  #artEditor{width:min(462px,95vw);padding:15px 18px}
+  .artBody{display:block}
+  #artEditor .artHead{margin-bottom:9px}
+  #artEditor .artHead h2{font-size:17px}
+  .artWell{padding:12px}
+  #artPreview{width:min(100%,26dvh,244px)}
+  .artLeft>.slider{display:flex;align-items:center;gap:13px;margin-top:10px}
+  .artLeft>.slider .row{display:contents}
+  #zoomVal{order:3;min-width:37px;text-align:right}
+  #zoom{margin:0;flex:1;min-width:0}
+  #artEditor .artNote{margin:0 0 6px;font-size:11px}
+  #artEditor label,#artEditor h3{font-size:13px}
+  #recenter{padding:5px 0}
+  #design{gap:6px;margin-top:7px}
+  #design button{font-size:11px;gap:4px;padding:6px 1px}
+  #design canvas{width:min(63%,6.2dvh)}
+  #discTypography{margin-top:12px;gap:11px}
+  .discFontLine{gap:12px}
+  #artEditor .actions{margin-top:12px;padding-top:12px;gap:8px}
+  #artEditor .actions button{min-height:35px;font-size:13px;padding:0 14px}
+}
+@media(max-width:800px) and (max-height:760px){
+  #artPreview{width:min(100%,21dvh)}
+  .artWell{padding:8px}
+  #design canvas{width:min(60%,5.4dvh)}
+  #discTypography{margin-top:9px;gap:8px}
+  #artEditor{padding:11px 15px}
+}
+@media(max-width:350px){
+  #artEditor{padding:10px 12px}
+  #artPreview{width:17dvh}
+  #design{gap:4px}
+  #design button{font-size:10.5px}
+  #discPalette button,#discSpectrum{width:21px;height:21px}
+  #discPalette button[data-ink=""]{width:34px;height:23px}
+  .discFontLine{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+  #artEditor .actions button{padding:0 10px}
+  #artEditor .artNote{font-size:10px}
 }
 
 /* WindSong
@@ -1516,18 +1576,54 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </dialog>
 
-<dialog id="artEditor">
-  <div class="row"><h2 id="adjustTitle">调整盘面</h2><button data-close class="icon" aria-label="关闭"><i data-icon="x"></i></button></div>
-  <canvas id="artPreview" width="680" height="680" aria-label="拖动调整照片位置"></canvas>
-  <p class="caption">放大后拖动照片，让主体避开中心孔</p>
-  <div class="slider"><div class="row"><label for="zoom">照片缩放</label><output for="zoom" id="zoomVal">100%</output></div>
-    <input type="range" min="1" max="3" step=".01" value="1" id="zoom"></div>
-  <div class="field"><label for="design">标题版式</label>
-    <select id="design"><option value="6" id="rimDesign" hidden>收藏夹环形字</option><option value="0">下方留白</option><option value="1">红色粗体</option><option value="2">上方斜体</option><option value="3">下方白字</option><option value="4">上方衬线</option><option value="5">纯照片</option></select>
-    <button class="outline" id="applyAll" title="仅同步版式，保留各自的标题和裁切">全部应用</button>
+<dialog id="artEditor" aria-labelledby="adjustTitle">
+  <div class="row artHead"><h2 id="adjustTitle">调整盘面</h2><button data-close class="icon" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <div class="artBody">
+    <div class="artLeft">
+      <div class="artWell"><canvas id="artPreview" width="896" height="896" aria-label="拖动调整照片位置"></canvas>
+        <button id="artDetail" aria-pressed="false" aria-label="放大查看盘面图案" title="放大查看盘面图案">
+          <i data-icon="expand"></i><i data-icon="shrink"></i>
+        </button>
+      </div>
+      <div class="slider"><div class="row"><label for="zoom">照片缩放</label><output for="zoom" id="zoomVal">100%</output></div>
+        <input type="range" min="1" max="3" step=".01" value="1" id="zoom"></div>
+      <div class="row artNote"><span>拖动照片，让主体避开中心孔</span><button id="recenter" class="quiet"><i data-icon="reset"></i>恢复居中</button></div>
+    </div>
+    <section class="artRight" aria-label="盘面标题设置">
+      <div class="row"><h3>标题版式</h3><div class="artTabs" role="group" aria-label="版式分类">
+        <button id="artNew">精选</button><button id="artClassic">经典</button>
+      </div></div>
+      <div id="design" role="group" aria-label="盘面版式"></div>
+      <div id="artMessage" hidden></div>
+      <div id="discTypography">
+        <div class="discFontLine">
+          <div><label for="discFont">标题字体</label><select id="discFont"></select></div>
+          <div class="slider"><div class="row"><label for="discSize">字号</label><output id="discValue" for="discSize"></output></div>
+            <input type="range" id="discSize" min="35" max="100" step="1" value="60"></div>
+        </div>
+        <div class="discInk">
+          <div class="row">
+            <label for="discPick">字体颜色</label>
+            <select id="discScope" aria-label="盘面颜色应用范围">
+              <option value="all">全部文字</option><option value="title">仅标题</option>
+            </select>
+            <input id="discHex" type="text" aria-label="盘面十六进制颜色值" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters">
+          </div>
+          <div id="discPalette" role="group" aria-label="盘面字体颜色">
+            <button data-ink="" title="恢复当前版式原色">原色</button>
+            <span id="discSpectrum" title="自选颜色"><input id="discPick" type="color" aria-label="自选盘面颜色"></span>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
-  <div class="actions"><button id="recenter" class="quiet">恢复居中</button><button data-close class="outline">取消</button><button class="primary" id="applyArt">应用</button></div>
+  <div class="actions">
+    <button class="outline" id="applyAll" title="同步版式、字体、字号和颜色，保留各自的标题和裁切">全部应用</button>
+    <button data-close class="outline">取消</button>
+    <button class="primary" id="applyArt">应用</button>
+  </div>
 </dialog>
+
 <dialog id="videoChoice" aria-labelledby="videoPrompt">
   <div class="row"><h2 id="videoPrompt">如何使用视频？</h2><button data-close class="icon" aria-label="取消导入"><i data-icon="x"></i></button></div>
   <form method="dialog">
@@ -1543,7 +1639,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <li><b>封套排版</b>选择「收藏夹」并开启排版，点「封套排版」切换版式、字体、颜色和字号。可只改标题颜色，点「原色」恢复当前版式的配色。整张专辑共用排版，各首标题单独保留。</li>
     <li><b>封套视频</b>选中一张唱片，在缩略图下点「封套视频」。封套可静音循环，点「定格」保留当前帧。盘面沿用原照片，黑胶自转可单独暂停。视频仅在有封套的动效中显示。</li>
     <li><b>画布背景</b>先选底色，再点图片图标上传背景。拖动「背景图透明度」可调节图片浓淡，0% 只显示底色，100% 显示原图。导出时保留该效果。</li>
-    <li><b>封套字体</b>选择「收藏夹」并开启排版，点击「封套字体」可预览当前标题并为整张专辑选字。盘面标题的版式仍可单独设置。</li>
+    <li><b>调整盘面</b>在「精选」和「经典」里点选版式，按需调整字体、字号与颜色。「全部应用」只统一盘面设计，每张唱片的标题和照片位置分别保留。</li>
     <li><b>全部应用</b>在「调整盘面」里将所选版式同步给全部唱片，每张的标题、裁切和封套视频独立保留。</li>
     <li><b>收藏夹</b>选择扇形或直列。向下拖动收起，向上抽出。左右滑动浏览，点击侧边的封套直接选取。点中央封套也可以收放，录制手势会同步保存动作。</li>
     <li><b>编排唱片</b>拖动缩略图调整顺序。左右拖动画面或按方向键切换，按空格自动播放。自转速度设为 0 可保持照片正向。</li>
@@ -3696,6 +3792,198 @@ function paintSleeve(ctx,source,o,title,series,num){
   return rect;
 }
 
+// IDs are part of the saved After Hours album format.
+const afterDisc=true;
+const classicDesigns=[
+  {id:6,name:'收藏环形',ink:'#fff8e6'},
+  {id:0,name:'下方留白',ink:'#1d1b18'},
+  {id:1,name:'红色粗体',ink:'#951d15'},
+  {id:2,name:'上方斜体',ink:'#f6ead3'},
+  {id:3,name:'下方白字',ink:'#f6f0e9'},
+  {id:4,name:'上方衬线',ink:'#eee5c8'}
+];
+
+// Disc labels are printed on an independent circular 1024 px master. Both editions
+// use the same preview, playback and export geometry.
+const discDesigns=[
+  {id:7,name:'双环微字',font:'plex',ink:'#fff7e1'},
+  {id:8,name:'片头字幕',font:'italiana',ink:'#fff9eb'},
+  {id:9,name:'手写落款',font:'windsong',ink:'#fff6d8'},
+  {id:10,name:'星轨',font:'league',ink:'#fff1cc'},
+  {id:11,name:'半月纸标',font:'mrs',ink:'#272620'},
+  {id:12,name:'朱砂印记',font:'whisper',ink:'#a21f16'},
+  {id:13,name:'胶片刻度',font:'plex',ink:'#ffca85'},
+  {id:5,name:'纯照片',ink:''}
+];
+const discDesign=id=>discDesigns.find(d=>d.id===id)||classicDesigns.find(d=>d.id===id)||discDesigns[0];
+const rackDisc=()=>afterDisc&&opts.layout==='collection';
+const discStyleOf=item=>rackDisc()?(item.rackStyle??7):(item.style??0);
+const discTypeOf=item=>(rackDisc()?item.rackType:item.discType)||{};
+function discFontFor(d,settings){return settings.font||d.font||''}
+function prepareDiscFonts(item){
+  const d=discDesign(discStyleOf(item)),id=discFontFor(d,discTypeOf(item));
+  if(d.id!==5&&id)return prepareSleeveType(id);
+}
+function surfaceFor(item,index){
+  const style=discStyleOf(item);
+  if(!opts.printing||style===5)return item.img;
+  const setting=discTypeOf(item);
+  prepareDiscFonts(item);
+  const key=JSON.stringify([item.title,index,style,opts.finish,opts.layout,opts.collection,setting,sleeveFontRevision]);
+  if(item.cacheKey===key&&item.printSource===item.img)return item.printed;
+  const cv=newCanvas(1024),ctx=cv.getContext('2d');
+  if(style<7)drawClassicDisc(ctx,item,index,style,setting);
+  else drawDiscLabel(ctx,item.img,item.title,index,discDesign(style),setting);
+  item.printSource=item.img;item.printed=cv;item.cacheKey=key;
+  return cv;
+}
+// Evenly spaced radial lettering. Draw one continuous line before bending it
+// around the rim, so connected handwriting keeps its joins and kerning.
+function curvedDiscText(g,text,radius,angle,span,font,color,spacing,reverse=false){
+  if(!text)return;
+  const strip=newCanvas(1664,184),s=strip.getContext('2d');
+  s.font=font;s.textBaseline='alphabetic';s.textAlign='left';
+  if('letterSpacing' in s)s.letterSpacing=spacing+'px';
+  const m=s.measureText(text),w=Math.max(1,m.actualBoundingBoxLeft+m.actualBoundingBoxRight);
+  const h=Math.max(1,m.actualBoundingBoxAscent+m.actualBoundingBoxDescent);
+  const scale=Math.min(1,(radius*span-8)/w,Math.min(151,2*(502-radius))/h);
+  const width=Math.ceil(w*scale)+8;
+  s.fillStyle=color;s.translate(4,92);s.scale(scale,scale);
+  s.fillText(text,m.actualBoundingBoxLeft,(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+  g.save();g.translate(512,512);g.rotate(angle);
+  // Positive angles sweep clockwise. Flip the lower caption upright.
+  const dir=reverse?-1:1;
+  for(let x=0;x<width;x+=3){
+    const step=Math.min(3,width-x);
+    g.save();g.rotate(dir*(x+step*.5-width*.5)/radius);
+    g.drawImage(strip,x,0,step,184,-step/2-.18,-dir*radius-92,step+.36,184);g.restore();
+  }
+  g.restore();
+}
+function drawDiscLabel(g,img,text,index,d,setting){
+  const {song,code}=sleeveTrack(text,pad(index+1)),series=opts.collection.trim();
+  const style=sleeveStyle(discFontFor(d,setting)),color=setting.color||d.ink;
+  const allCustom=setting.scope==='all'&&setting.color;
+  const metaColor=allCustom?color:d.ink;
+  const k=(setting.size??60)/60;
+  const face=sz=>sleeveTypeface(style,style.size*sz/55*k);
+  const mono=sz=>sz+'px "IBM Plex Mono","PingFang SC",sans-serif';
+  const caption=[series,code].filter(Boolean).join('    /    ');
+  const label=(str,x,y,w,size=21,col=metaColor,ls=2)=>drawSleeveText(g,str,mono(size),x,y,w,36,'center',col,ls);
+  const title=(x,y,w,h,sz,angle=0)=>drawSleeveText(g,song,face(sz),x,y,w,h,'center',color,style.id==='italiana'?2:0,angle);
+  function line(x,y,w,h=2,col=metaColor){g.fillStyle=col;g.fillRect(x,y,w,h)}
+  function ring(r,tint=metaColor,lw=2,start=0,end=TAU){
+    g.beginPath();g.arc(512,512,r,start,end);g.lineWidth=lw;g.strokeStyle=tint;g.stroke();
+  }
+  function star(x,y,r,col=metaColor){
+    g.save();g.translate(x,y);g.beginPath();g.moveTo(0,-r);
+    for(let n=0;n<4;n++){g.quadraticCurveTo(r*.07,-r*.07,r,0);g.rotate(Math.PI/2)}
+    g.fillStyle=col;g.fill();g.restore();
+  }
+  function shade(y,edge,base='#100b09c5'){
+    const v=g.createLinearGradient(0,y,0,edge);v.addColorStop(0,'#110c0900');v.addColorStop(1,base);
+    line(0,0,1024,1024,v);
+  }
+  g.save();g.drawImage(img,0,0,1024,1024);
+  const rim=g.createRadialGradient(512,512,275,512,512,510);
+  rim.addColorStop(0,'#19140f00');rim.addColorStop(1,'#130f0a90');
+  line(0,0,1024,1024,rim);
+  if(d.id===7){
+    ring(481,metaColor,2);ring(389,metaColor,1.5);ring(396,metaColor,1);
+    curvedDiscText(g,song,441,0,2.62,face(50),color,3.3);
+    curvedDiscText(g,caption,441,0,2.42,mono(25),metaColor,4,true);
+    star(73,512,18);star(951,512,18);
+  }else if(d.id===8){
+    shade(416,10);g.shadowColor='#0008';g.shadowBlur=4;
+    title(512,205,639,104,76);
+    label(caption,512,285,512,21);
+    star(512,111,17);line(415,110,54);line(555,110,54);
+  }else if(d.id===9){
+    shade(557,998);g.shadowColor='#0006';g.shadowBlur=4;
+    title(515,772,598,133,101,-.11);
+    g.save();g.translate(520,842);g.rotate(-.08);
+    g.beginPath();g.moveTo(-161,5);g.quadraticCurveTo(-55,-10,157,0);g.lineWidth=2;g.strokeStyle=metaColor;g.stroke();g.restore();
+    label(caption,512,897,417,19);
+  }else if(d.id===10){
+    shade(590,990);ring(471,metaColor,1.3);
+    g.save();g.translate(512,512);g.rotate(-.44);
+    g.beginPath();g.ellipse(0,0,457,339,0,0,TAU);g.lineWidth=2;g.strokeStyle=metaColor;g.stroke();
+    star(-456,0,31);star(456,0,21);star(310,-249,13);g.restore();
+    title(512,732,530,88,79);curvedDiscText(g,caption,418,0,1.18,mono(21),metaColor,2);
+  }else if(d.id===11){
+    line(0,712,1024,312,'#f1eddd');line(0,721,1024,2,'#a7997599');
+    title(512,812,612,126,96);
+    label(caption,512,914,422,21);star(512,965,12);
+  }else if(d.id===12){
+    shade(652,1010,'#24130c99');
+    g.save();g.translate(512,796);g.rotate(-.078);
+    g.shadowColor='#10080070';g.shadowOffsetY=6;g.shadowBlur=10;
+    g.beginPath();g.ellipse(0,0,296,115,0,0,TAU);g.fillStyle='#f6ecd7';g.fill();
+    g.shadowColor='transparent';
+    g.beginPath();g.ellipse(0,0,285,102,0,0,TAU);g.lineWidth=3.3;g.strokeStyle=metaColor;g.stroke();
+    g.beginPath();g.ellipse(0,0,274,92,0,0,TAU);g.lineWidth=1.3;g.stroke();
+    title(0,-8,434,98,80);label(code,0,55,153,18);
+    star(-240,0,13);star(240,0,13);g.restore();
+    label(series,512,947,310,19,allCustom?metaColor:'#fff7e1');
+  }else if(d.id===13){
+    ring(471,'#121213',85);
+    g.save();g.translate(512,512);
+    for(let i=0;i<72;i++){line(-8,-497,16,23,i%9?'#c5baa380':metaColor);g.rotate(TAU/72)}
+    g.restore();
+    curvedDiscText(g,caption,450,0,2.47,mono(21),metaColor,3);
+    shade(598,957,'#08080599');title(512,791,514,88,61);
+    line(484,859,56,3);
+  }
+  g.restore();
+}
+
+function inkPicker(prefix,getInk,update){
+  const picker=$(prefix+'Pick'),hex=$(prefix+'Hex'),scope=$(prefix+'Scope'),palette=$(prefix+'Palette');
+  const swatches=[
+    ['墨黑','#211f1b'],['纯白','#ffffff'],['象牙白','#fff8e6'],['浅金','#efcd89'],
+    ['朱红','#bd3d30'],['樱粉','#ebaead'],['雾蓝','#9cbad8'],['松绿','#285044']
+  ];
+  for(const [name,color] of swatches){
+    const swatch=document.createElement('button');
+    swatch.title=name;swatch.setAttribute('aria-label',name);swatch.dataset.ink=color;
+    swatch.style.setProperty('--inkSample',color);
+    palette.insertBefore(swatch,$(prefix+'Spectrum'));
+  }
+  const inkButtons=Array.from(palette.querySelectorAll('[data-ink]'));
+  function syncInk(){
+    const selected=getInk().color,actual=selected||getInk().base;
+    scope.value=getInk().scope;
+    if(document.activeElement!==hex)hex.value=actual.toUpperCase();
+    if(picker.value!==actual)picker.value=actual;
+    for(const b of inkButtons)b.setAttribute('aria-pressed',String(b.dataset.ink===selected));
+    const free=!inkButtons.some(b=>b.dataset.ink===selected);
+    $(prefix+'Spectrum').classList.toggle('picked',free);
+    $(prefix+'Spectrum').style.setProperty('--center',free?actual:'#fff');
+  }
+  function setInk(color){
+    if(!getInk())return;
+    update({color});
+  }
+  for(const b of inkButtons)b.onclick=()=>setInk(b.dataset.ink);
+  picker.oninput=()=>setInk(picker.value);
+  picker.onchange=picker.oninput;
+  scope.onchange=()=>{update({scope:scope.value})};
+  hex.onfocus=()=>hex.select();
+  hex.oninput=()=>{
+    const v=hex.value.trim().replace(/^#/,'');
+    if(/^[0-9a-f]{6}$/i.test(v))setInk('#'+v.toLowerCase());
+  };
+  hex.onblur=()=>{
+    if(!getInk())return;
+    const v=hex.value.trim().replace(/^#/,'');
+    if(/^[0-9a-f]{3}$/i.test(v))setInk('#'+[...v.toLowerCase()].map(ch=>ch+ch).join(''));
+    hex.value=(getInk().color||getInk().base).toUpperCase();
+  };
+  hex.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();hex.blur()}};
+
+  return syncInk;
+}
+
 // A shelf slot moves only after the active sleeve has retracted. The same fractional
 // playhead controls pointer scrubbing, timeline playback and offline video frames.
 const shelfMix=(a,b,t)=>a+(b-a)*t;
@@ -4299,28 +4587,33 @@ const sans='Arial, "PingFang SC", sans-serif';
 function arcType(ctx,str,r,start,end,size=12){
   ctx.save();ctx.font=size+'px '+sans;ctx.textAlign='center';
   for(let i=0;i<str.length;i++){
-    ctx.save();ctx.translate(512,512);ctx.rotate(start+(end-start)*i/(str.length-1));ctx.fillText(str[i],0,-r);ctx.restore();
+    ctx.save();ctx.translate(512,512);ctx.rotate(start+(end-start)*i/Math.max(1,str.length-1));ctx.fillText(str[i],0,-r);ctx.restore();
   }
   ctx.restore();
 }
-function surfaceFor(item,index) {
-  if(!opts.printing)return item.img;
-  const style=opts.layout==='collection'?(item.rackStyle??6):item.style;
-  if(style===5)return item.img;
-  const name=item.title;
-  const key=JSON.stringify([name,index,style,opts.finish,opts.layout,opts.collection]);
-  if(item.cacheKey===key)return item.printed;
-  const cv=newCanvas(1024),ctx=cv.getContext('2d');
-  const num=pad(index+1);
+function drawClassicDisc(ctx,item,index,style,settings){
+  const chosen=settings.font?sleeveStyle(settings.font):null,ink=settings.color;
+  const scale=(settings.size??60)/60;
+  const all=ink&&settings.scope!=='title';
+  const num=pad(index+1),name=item.title;
   ctx.drawImage(item.img,0,0,1024,1024);
+  function heading(str,x,y,w,font,align,tracking){
+    ctx.save();
+    if(ink)ctx.fillStyle=ink;
+    const newFont=chosen?sleeveTypeface(chosen,Math.min(148,chosen.size*1.9)*scale):font.replace(/(\d+)px/,(_,n)=>(Number(n)*scale)+'px');
+    fitText(ctx,str,x,y,w,newFont,align,chosen?0:tracking);ctx.restore();
+  }
   ctx.save();ctx.fillStyle='#f3edde';
   if(style===6){
     const fade=ctx.createRadialGradient(512,512,247,512,512,498);
     fade.addColorStop(0,'#1c11130a');fade.addColorStop(1,'#160f0eb8');
     ctx.fillStyle=fade;ctx.fillRect(0,0,1024,1024);
-    ctx.fillStyle=ctx.strokeStyle='#fff8e6';
+    ctx.fillStyle=ctx.strokeStyle=(all?ink:'#fff8e6');
     const caption=opts.collection.toUpperCase()+'     /     Nº  '+num+'     /     '+name;
-    arcType(ctx,caption,449,.06,Math.min(2.93,caption.length*.065),22);
+    if(chosen||scale!==1||ink){
+      const font=chosen?sleeveTypeface(chosen,35*scale):22*scale+'px '+sans;
+      curvedDiscText(ctx,caption,451,1.45,2.79,font,ink||'#fff8e6',1.6);
+    }else arcType(ctx,caption,449,.06,Math.min(2.93,caption.length*.065),22);
     ctx.lineWidth=1.6;
     for(const r of [414,422,480]){
       ctx.beginPath();ctx.arc(512,512,r,0,TAU);ctx.stroke();
@@ -4331,8 +4624,8 @@ function surfaceFor(item,index) {
     const paper=ctx.createLinearGradient(0,660,1000,870);
     paper.addColorStop(0,'#b8b4ab');paper.addColorStop(.48,'#e4e0d7');paper.addColorStop(1,'#c9c5bc');
     ctx.fillStyle=paper;ctx.fillRect(0,667,1024,380);
-    ctx.fillStyle='#1d1b18';
-    if(name)fitText(ctx,name,512,825,724,'132px '+serif,'center',-6);
+    ctx.fillStyle=(all?ink:'#1d1b18');
+    if(name)heading(name,512,825,724,'132px '+serif,'center',-6);
     fitText(ctx,'D I S C    N º    '+num+'       /       M O T I O N    P I C T U R E S',512,876,510,'14px '+sans);
     ctx.fillRect(473,904,78,2);
     fitText(ctx,'W I D E S C R E E N     E D I T I O N',512,935,310,'12px '+sans);
@@ -4342,31 +4635,30 @@ function surfaceFor(item,index) {
     const fade=ctx.createLinearGradient(0,450,0,1040);
     fade.addColorStop(0,'#d3bd9700');fade.addColorStop(1,'#e9d8b6c9');
     ctx.fillStyle=fade;ctx.fillRect(0,410,1024,620);
-    ctx.fillStyle='#951d15';
-    if(name)fitText(ctx,name.toUpperCase(),512,824,735,'1000 157px '+sans,'center',-8);
+    ctx.fillStyle=(all?ink:'#951d15');
+    if(name)heading(chosen?name:name.toUpperCase(),512,824,735,'1000 157px '+sans,'center',-8);
     fitText(ctx,'A   M O T I O N   P I C T U R E      •      Nº  '+num,512,887,545,'bold 22px '+sans);
     fitText(ctx,'LIMITED  EDITION',512,927,248,'bold 14px '+sans,'center',3);
   }else if(style===2){
-    ctx.fillStyle='#f6ead3';
-    if(name)fitText(ctx,name,512,285,695,'italic 128px '+serif,'center',-3);
+    ctx.fillStyle=(all?ink:'#f6ead3');
+    if(name)heading(name,512,285,695,'italic 128px '+serif,'center',-3);
     fitText(ctx,'F I L M   S T I L L S     /     V O L .   '+num,512,337,360,'15px '+sans);
     arcType(ctx,'S T E R E O   •   M O T I O N    P I C T U R E S    /    P H O T O G R A P H Y',468,4.32,1.96,13);
   }else if(style===3){
-    ctx.fillStyle='#f6f0e9';
-    if(name)fitText(ctx,name.toUpperCase(),512,788,780,'bold 105px '+sans,'center',-4);
+    ctx.fillStyle=(all?ink:'#f6f0e9');
+    if(name)heading(chosen?name:name.toUpperCase(),512,788,780,'bold 105px '+sans,'center',-4);
     fitText(ctx,'P H O T O G R A P H I C    S E R I E S',512,835,460,'16px '+sans);
     ctx.fillRect(478,858,68,3);
     fitText(ctx,'Nº '+num,512,895,130,'italic 24px '+serif);
   }else{
-    ctx.fillStyle='#eee5c8';
-    if(name)fitText(ctx,name.toUpperCase(),512,226,655,'58px '+serif,'center',1);
+    ctx.fillStyle=(all?ink:'#eee5c8');
+    if(name)heading(chosen?name:name.toUpperCase(),512,226,655,'58px '+serif,'center',1);
     fitText(ctx,'A  F I L M   I N   S T I L L S',512,266,405,'14px '+sans);
     ctx.fillRect(463,294,98,1);
     fitText(ctx,'D I S C    '+num,512,332,198,'14px '+sans);
   }
   ctx.restore();
-  item.printed=cv;item.cacheKey=key;
-  return cv;
+
 }
 // Keep the album and current title together in the top margin of the 16:9 frame.
 const captionFace='Baskerville, "Baskerville Old Face", "Times New Roman", "Songti SC", STSong, SimSun, serif';
@@ -4951,46 +5243,109 @@ function makeArtwork(source,frame,dim=1024){
 }
 const artEditor=$('artEditor'),artPreview=$('artPreview');
 let edit=null,artDrag=null;
-function showArt(){
-  if(!edit)return;
-  const frame=edit.frame,source=edit.source;
-  const stage=artPreview.getContext('2d'),c=artPreview.width/2;
-  const image=makeArtwork(source,frame,680);
-  const photo=surfaceFor({...edit,img:image,cacheKey:null},edit.index);
-  stage.clearRect(0,0,c*2,c*2);stage.save();
-  stage.translate(c,c);
+const discGrid=$('design'),discSelect=$('discFont'),discSize=$('discSize');
+const syncDiscInk=inkPicker('disc',()=>edit&&({
+  color:edit.type.color,scope:edit.type.scope,base:discDesign(edit.design).ink
+}),change=>{if(edit){Object.assign(edit.type,change);showArt()}});
+discSelect.add(new Option('跟随版式',''));
+for(const f of sleeveStyles)discSelect.add(new Option(f.num+'  '+f.name,f.id));
+const artDetail=$('artDetail');
+function labelRatio(){return edit.detail?.97:opts.size/100}
+artDetail.onclick=()=>{edit.detail=!edit.detail;showArt()};
+function artPlate(canvas,photo,mini=false){
+  const stage=canvas.getContext('2d'),c=canvas.width/2;
+  stage.clearRect(0,0,c*2,c*2);stage.save();stage.translate(c,c);
   stage.beginPath();stage.arc(0,0,c,0,TAU);stage.clip();
+  stage.imageSmoothingQuality='high';
   const cd=opts.finish==='cd';
   const metal=stage.createLinearGradient(-c,0,c,c*.25);
   ['#b9bbc0','#efede5','#b9d4e2','#efe6fa','#9c9ea1','#f1f1f1','#b0b1b6'].forEach((col,i)=>metal.addColorStop(i/6,col));
-  stage.fillStyle=cd?metal:'#161617';
-  stage.fillRect(-c,-c,2*c,2*c);
-  const r=c*opts.size/100;
-  if(opts.finish==='vinyl')paintVinyl(stage,c,r/c,0);
+  stage.fillStyle=cd?metal:'#161617';stage.fillRect(-c,-c,2*c,2*c);
+  const r=c*(mini?.94:labelRatio());
+  const hub=mini?c:r*100/opts.size;
+  if(opts.finish==='vinyl'&&!mini)paintVinyl(stage,c,r/c,0);
   stage.save();stage.beginPath();stage.arc(0,0,r,0,TAU);stage.clip();stage.drawImage(photo,-r,-r,r*2,r*2);stage.restore();
-  stage.beginPath();stage.arc(0,0,c*(cd?.214:.03),0,TAU);
+  stage.beginPath();stage.arc(0,0,hub*(cd?.214:.03),0,TAU);
   stage.fillStyle=cd?metal:'#101010';stage.fill();
   stage.globalCompositeOperation='destination-out';
-  stage.beginPath();stage.arc(0,0,c*(cd?.12:.022),0,TAU);stage.fill();
-  stage.restore();
-  $('zoom').style.setProperty('--pos',(frame.zoom-1)*50+'%');
-  $('zoomVal').value=Math.round(frame.zoom*100)+'%';
+  stage.beginPath();stage.arc(0,0,hub*(cd?.12:.022),0,TAU);stage.fill();stage.restore();
 }
+function showArt(refreshTiles=false){
+  if(!edit)return;
+  artDetail.hidden=opts.size>=90;
+  artDetail.setAttribute('aria-pressed',String(!!edit.detail));
+  artDetail.title=edit.detail?'查看完整唱片':'放大查看盘面图案';
+  artDetail.setAttribute('aria-label',artDetail.title);
+  const image=makeArtwork(edit.source,edit.frame,1024);
+  const desired=Math.min(896,Math.round(artPreview.clientWidth*Math.max(2,window.devicePixelRatio||1)));
+  if(desired>0&&artPreview.width!==desired)artPreview.width=artPreview.height=desired;
+  const trial={...edit,img:image,cacheKey:null};
+  trial[rackDisc()?'rackStyle':'style']=edit.design;
+  trial[rackDisc()?'rackType':'discType']=edit.type;
+  artPlate(artPreview,surfaceFor(trial,edit.index));
+  if(refreshTiles&&opts.printing){
+    const thumb=makeArtwork(edit.source,edit.frame,324);
+    const face=newCanvas(320),g=face.getContext('2d');
+    for(const b of discGrid.children){
+      const d=discDesign(Number(b.dataset.design));
+      if(d.id===5){artPlate(b.firstChild,thumb,true);continue}
+      g.save();g.scale(320/1024,320/1024);
+      if(d.id<7)drawClassicDisc(g,{...trial,img:thumb},edit.index,d.id,{});
+      else drawDiscLabel(g,thumb,trial.title,edit.index,d,{});
+      g.restore();
+      artPlate(b.firstChild,face,true);
+    }
+  }
+  $('zoom').style.setProperty('--pos',(edit.frame.zoom-1)*50+'%');
+  $('zoomVal').value=Math.round(edit.frame.zoom*100)+'%';
+  const plain=edit.design===5,off=!opts.printing;
+  $('discTypography').hidden=plain||off;
+  $('artMessage').hidden=!plain&&!off;
+  $('artMessage').textContent=off?'排版已关闭。打开画面设置中的「'+(afterDisc?'海报排版':'专辑排版')+'」即可使用盘面版式。':'纯照片不显示文字，选择其他版式可调整字体和颜色。';
+  $('artNew').disabled=$('artClassic').disabled=off;
+  discGrid.hidden=off;
+  for(const b of discGrid.children)b.setAttribute('aria-pressed',String(Number(b.dataset.design)===edit.design));
+  if(!plain&&!off){
+    const selected=discDesign(edit.design);
+    discSelect.options[0].textContent=selected.font?'默认 · '+sleeveStyle(selected.font).name:'跟随版式';
+    discSelect.value=edit.type.font;discSize.value=edit.type.size;
+    $('discValue').value=discSize.value+'%';
+    discSize.style.setProperty('--pos',100*(discSize.value-discSize.min)/(discSize.max-discSize.min)+'%');
+    syncDiscInk();
+  }
+}
+function showDesigns(classic){
+  $('artNew').setAttribute('aria-pressed',String(!classic));
+  $('artClassic').setAttribute('aria-pressed',String(classic));
+  discGrid.replaceChildren();
+  for(const d of classic?classicDesigns:discDesigns){
+    if(d.id===6&&!rackDisc())continue;
+    const b=document.createElement('button');
+    b.dataset.design=d.id;b.append(newCanvas(180),document.createTextNode(d.name));
+    b.onclick=()=>{edit.design=d.id;showArt()};
+    discGrid.append(b);
+  }
+  showArt(true);
+}
+$('artNew').onclick=()=>showDesigns(false);
+$('artClassic').onclick=()=>showDesigns(true);
 $('adjust').onclick=()=>{
   if(locked()||!media.length)return;
   stop();rackMove=null;
   const index=modIndex(),item=media[index];
   target=pos=Math.round(pos);velocity=0;dirty=true;
-  edit={...item,index,frame:{zoom:1,x:.5,y:.5,...item.frame},source:item.source||item.img};
+  edit={...item,index,detail:false,frame:{zoom:1,x:.5,y:.5,...item.frame},source:item.source||item.img,
+    design:discStyleOf(item),type:{font:'',color:'',size:60,scope:'all',...discTypeOf(item)}};
   $('zoom').value=edit.frame.zoom;
-  $('rimDesign').hidden=opts.layout!=='collection';
-  $('design').value=opts.layout==='collection'?edit.rackStyle??6:edit.style;$('design').disabled=!opts.printing;
   $('applyAll').disabled=!opts.printing||media.length<2;
   $('adjustTitle').textContent='调整盘面 · '+pad(index+1);
-  showArt();artEditor.showModal();
+  artEditor.showModal();showDesigns(!discDesigns.some(d=>d.id===edit.design));
+  Promise.all(sleeveStyles.map(s=>prepareSleeveType(s.id))).then(()=>{if(edit&&artEditor.open)showArt(true)});
 };
-$('design').onchange=()=>{edit[opts.layout==='collection'?'rackStyle':'style']=Number($('design').value);showArt()};
+discSelect.onchange=()=>{edit.type.font=discSelect.value;showArt()};
+discSize.oninput=()=>{edit.type.size=Number(discSize.value);showArt()};
 $('zoom').oninput=()=>{edit.frame.zoom=Number($('zoom').value);showArt()};
+$('zoom').onchange=()=>showArt(true);
 artPreview.onpointerdown=e=>{
   if(e.button!==0||artDrag)return;
   if(edit.frame.zoom===1&&edit.source.width===edit.source.height){edit.frame.zoom=1.15;$('zoom').value='1.15';showArt()}
@@ -5001,20 +5356,23 @@ artPreview.onpointermove=e=>{
   if(artDrag?.id!==e.pointerId)return;
   const {width,height}=edit.source,frame=edit.frame;
   const side=Math.min(width,height)/frame.zoom;
-  const scale=side/(artPreview.clientWidth*opts.size/100);
+  const scale=side/(artPreview.clientWidth*labelRatio());
   if(width>side)frame.x=clamp(artDrag.start.x-(e.clientX-artDrag.x)*scale/(width-side));
   if(height>side)frame.y=clamp(artDrag.start.y-(e.clientY-artDrag.y)*scale/(height-side));
   showArt();
 };
-artPreview.onpointerup=artPreview.onlostpointercapture=artPreview.onpointercancel=()=>artDrag=null;
-$('recenter').onclick=()=>{edit.frame={zoom:1,x:.5,y:.5};$('zoom').value=1;showArt()};
+artPreview.onpointerup=artPreview.onlostpointercapture=artPreview.onpointercancel=()=>{if(artDrag){artDrag=null;showArt(true)}};
+$('recenter').onclick=()=>{edit.frame={zoom:1,x:.5,y:.5};$('zoom').value=1;showArt(true)};
 $('applyArt').onclick=()=>applyArtwork(false);
 $('applyAll').onclick=()=>applyArtwork(true);
 function applyArtwork(all){
   const item=media[edit.index];
-  const key=opts.layout==='collection'?'rackStyle':'style';
+  const key=rackDisc()?'rackStyle':'style',typography=rackDisc()?'rackType':'discType';
   for(const target of all?media:[item]){
-    if(opts.printing)target[key]=Number($('design').value);
+    if(opts.printing){
+      target[key]=edit.design;
+      if(edit.design!==5)target[typography]={...edit.type};
+    }
     target.printed=null;target.cacheKey=null;
   }
   const old=item.frame||{zoom:1,x:.5,y:.5};
@@ -5025,8 +5383,12 @@ function applyArtwork(all){
     $('covers').children[edit.index].querySelector('img').src=item.thumb;
   }
   invalidate();artEditor.close();
-  if(all)notice('已将版式应用到全部 '+media.length+' 张唱片');
+  if(all)notice('已将盘面设计应用到全部 '+media.length+' 张唱片');
 }
+// Only resize the preview surface when its CSS dimensions change.
+if(window.ResizeObserver)new ResizeObserver(()=>{
+  if(edit&&artEditor.open)showArt();
+}).observe(artPreview);
 artEditor.onclose=()=>{edit=null;artDrag=null};
 
 // Drive the same scene at explicit timestamps for frame-accurate exports, independently of preview FPS.
@@ -5152,6 +5514,7 @@ $('start').onclick=async()=>{
   try{
     job.clips=new Map();
     if(opts.layout==='collection'&&opts.printing)await prepareSleeveType(opts.sleeveFont);
+    if(opts.printing)await Promise.all(media.map(prepareDiscFonts));
     await stageClips(job);
     display.width=job.w;display.height=job.h;
     await sleep(20);
@@ -5273,7 +5636,7 @@ function selectSpin(next){
 }
 resetSpin();
 if((new URLSearchParams(location.search).get('finish')||document.body.dataset.finish)==='vinyl'){
-  selectSpin('vinyl');opts.finish='vinyl';opts.size=$('rimDesign')?62:52;
+  selectSpin('vinyl');opts.finish='vinyl';opts.size=afterDisc?62:52;
 }
 $('spinToggle').onclick=()=>{
   if(locked())return;
@@ -5432,7 +5795,7 @@ async function restoreClips(job){
 
 // Keep the list small. Cover artwork and local video blobs are only read when
 // opening an album, in the same transaction as its matching metadata.
-const edition=$('rimDesign')?'after':'coast';
+const edition=afterDisc?'after':'coast';
 const editionNames={after:'After Hours',coast:'Coastlines'};
 const initialSettings={...opts},albumDialog=$('albums');
 const albumDBName='Discflow.albums'+(location.protocol==='file:'?'.'+edition:'');
@@ -5523,7 +5886,7 @@ function assetId(obj){
 function albumSignature(){
   // Playback, frame timing and browsing the collection are not edits.
   return JSON.stringify([{...opts,back:assetId(opts.back),lift:undefined},assetId(take),
-    media.map(m=>[assetId(m.img),m.title,m.style,m.rackStyle,m.frame,assetId(m.clip),m.clip?.playing,
+    media.map(m=>[assetId(m.img),m.title,m.style,m.rackStyle,m.discType,m.rackType,m.frame,assetId(m.clip),m.clip?.playing,
       m.clip&&!m.clip.playing?m.clip.video.currentTime:null])]);
 }
 const hasEdits=()=>albumsReady&&savedSignature!==albumSignature();
@@ -5539,9 +5902,9 @@ async function snapshotAlbum(){
   const data={settings,items:[],demo,angle,index:media.length?modIndex():0,take,
     spinRates:[...spinRates],lastRPM,background:opts.back?await canvasBlob(opts.back):null};
   for(const m of media){
-    const {name,title,style,rackStyle,frame,clip}=m;
+    const {name,title,style,rackStyle,discType,rackType,frame,clip}=m;
     const source=await canvasBlob(m.source||m.img);
-    data.items.push({name,title,style,rackStyle,frame,source,dim:m.img.width,hasSource:!!m.source,
+    data.items.push({name,title,style,rackStyle:afterDisc?(rackStyle??7):rackStyle,discType,rackType,frame,source,dim:m.img.width,hasSource:!!m.source,
       clip:clip?{blob:clip.file.slice(0,clip.file.size,clip.file.type),playing:clip.playing,time:clip.video.currentTime}:null});
   }
   return data;
@@ -5553,10 +5916,10 @@ async function restoreAlbum(info,data){
   try{
     if(data.background)back=await getImage(data.background,prepareBackground);
     for(const saved of data.items){
-      const {name,title,style,rackStyle,frame,dim,clip}=saved;
+      const {name,title,style,rackStyle,discType,rackType,frame,dim,clip}=saved;
       const source=await getImage(saved.source,photoCanvas);
       const img=frame?makeArtwork(source,frame,dim):saved.hasSource?crop(source,dim):source;
-      const item={...cover(img,name,saved.hasSource?source:null),title,style,rackStyle,frame};
+      const item={...cover(img,name,saved.hasSource?source:null),title,style,rackStyle:afterDisc?(rackStyle??6):rackStyle,discType,rackType,frame};
       items.push(item);
       if(clip){
         item.clip=await loadClip(clip.blob);
@@ -5765,49 +6128,13 @@ function syncSleeveType(){
 (function initSleeveUI(){
   const dialog=$('sleeveChooser'),fonts=$('sleeveFont'),size=$('sleeveSize'),list=$('sleeveLayouts');
   let draft=null,index=0,still=null;
-  const picker=$('sleevePick'),hex=$('sleeveHex'),scope=$('sleeveScope'),palette=$('sleevePalette');
-  const swatches=[
-    ['墨黑','#211f1b'],['纯白','#ffffff'],['象牙白','#fff8e6'],['浅金','#efcd89'],
-    ['朱红','#bd3d30'],['樱粉','#ebaead'],['雾蓝','#9cbad8'],['松绿','#285044']
-  ];
-  for(const [name,color] of swatches){
-    const swatch=document.createElement('button');
-    swatch.title=name;swatch.setAttribute('aria-label',name);swatch.dataset.ink=color;
-    swatch.style.setProperty('--inkSample',color);
-    palette.insertBefore(swatch,$('sleeveSpectrum'));
-  }
-  const inkButtons=Array.from(palette.querySelectorAll('[data-ink]'));
-  function syncInk(){
-    const selected=draft.sleeveColor,actual=selected||sleeveBaseColor(draft.sleeveLayout);
-    scope.value=draft.sleeveScope;
-    if(document.activeElement!==hex)hex.value=actual.toUpperCase();
-    if(picker.value!==actual)picker.value=actual;
-    for(const b of inkButtons)b.setAttribute('aria-pressed',String(b.dataset.ink===selected));
-    const free=!inkButtons.some(b=>b.dataset.ink===selected);
-    $('sleeveSpectrum').classList.toggle('picked',free);
-    $('sleeveSpectrum').style.setProperty('--center',free?actual:'#fff');
-  }
-  function setInk(color){
-    if(!draft)return;
-    draft.sleeveColor=color;paint();
-  }
-  for(const b of inkButtons)b.onclick=()=>setInk(b.dataset.ink);
-  picker.oninput=()=>setInk(picker.value);
-  picker.onchange=picker.oninput;
-  scope.onchange=()=>{draft.sleeveScope=scope.value;paint()};
-  hex.onfocus=()=>hex.select();
-  hex.oninput=()=>{
-    const v=hex.value.trim().replace(/^#/,'');
-    if(/^[0-9a-f]{6}$/i.test(v))setInk('#'+v.toLowerCase());
-  };
-  hex.onblur=()=>{
-    if(!draft)return;
-    const v=hex.value.trim().replace(/^#/,'');
-    if(/^[0-9a-f]{3}$/i.test(v))setInk('#'+[...v.toLowerCase()].map(ch=>ch+ch).join(''));
-    hex.value=(draft.sleeveColor||sleeveBaseColor(draft.sleeveLayout)).toUpperCase();
-  };
-  hex.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();hex.blur()}};
-
+  const syncInk=inkPicker('sleeve',()=>draft&&({
+    color:draft.sleeveColor,scope:draft.sleeveScope,base:sleeveBaseColor(draft.sleeveLayout)
+  }),change=>{
+    if('color' in change)draft.sleeveColor=change.color;
+    if('scope' in change)draft.sleeveScope=change.scope;
+    paint();
+  });
   for(const style of sleeveStyles)fonts.add(new Option(style.num+'  '+style.name,style.id));
   for(const design of sleeveLayouts){
     const choice=document.createElement('button');
